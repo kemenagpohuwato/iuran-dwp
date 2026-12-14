@@ -2,8 +2,21 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Iuran & Kas - DWP Kemenag Kab. Pohuwato</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Sistem Iuran &amp; Kas - DWP Kemenag Kab. Pohuwato</title>
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="description" content="Aplikasi Cek Tagihan Iuran Bulanan dan Transparansi Kas DWP Kemenag Kabupaten Pohuwato" />
+  <meta name="theme-color" content="#1b5e20" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kas DWP Pohuwato" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,8 +36,9 @@
       --text: #1f2937;
       --text-muted: #6b7280;
       --border: #e5e7eb;
-      --radius: 12px;
+      --radius: 14px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --bottom-nav-h: 66px;
     }
 
     * {
@@ -32,6 +46,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -39,12 +54,25 @@
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 48px;
+      overscroll-behavior-y: contain;
     }
 
+    /* Offline Banner */
+    .offline-banner {
+      background: #991b1b;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      padding-top: calc(6px + env(safe-area-inset-top));
+    }
+
+    /* Header */
     .header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 24px 16px 32px;
+      padding: calc(22px + env(safe-area-inset-top)) 16px 32px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
     }
@@ -54,7 +82,7 @@
       background: rgba(255, 255, 255, 0.16);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.4px;
       margin-bottom: 8px;
@@ -64,6 +92,7 @@
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 4px;
+      line-height: 1.25;
     }
 
     .header p {
@@ -77,6 +106,66 @@
       padding: 0 14px;
     }
 
+    /* PWA Install Banner */
+    .pwa-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(27, 94, 32, 0.1);
+    }
+
+    .pwa-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pwa-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .pwa-banner-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    .pwa-banner-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-close-banner {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    /* Desktop Top Navigation */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -92,7 +181,7 @@
       border: none;
       background: transparent;
       padding: 10px 8px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
@@ -110,10 +199,16 @@
       color: var(--primary);
     }
 
+    /* Mobile Fixed Bottom Navigation */
+    .bottom-nav {
+      display: none;
+    }
+
+    /* Cards & Forms */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       margin-bottom: 16px;
@@ -163,16 +258,26 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 14px;
       color: var(--text);
       background: #fff;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f9fafb;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1);
     }
 
     .search-row {
@@ -182,6 +287,7 @@
 
     .search-row input {
       flex: 1;
+      min-width: 0;
     }
 
     .btn {
@@ -190,19 +296,20 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: none;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: opacity 0.2s, transform 0.1s;
+      user-select: none;
     }
 
-    .btn:active { transform: scale(0.99); }
+    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
     .btn-success { background: #16a34a; color: #fff; }
     .btn-info { background: var(--info); color: #fff; }
     .btn-warning { background: #d97706; color: #fff; }
@@ -211,17 +318,17 @@
 
     .action-group {
       display: flex;
-      gap: 4px;
-      flex-wrap: nowrap;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
       background: var(--primary-soft);
       padding: 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 16px;
     }
 
@@ -242,15 +349,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px;
+      padding: 13px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 8px;
       gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     .bill-item.selectable { cursor: pointer; }
-    .bill-item.selectable:hover {
+    .bill-item.selectable:hover,
+    .bill-item.selectable:active {
       border-color: var(--primary-light);
       background: #fafffb;
     }
@@ -258,21 +367,22 @@
     .bill-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .bill-left input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--primary);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -285,7 +395,7 @@
     .bank-box {
       background: #f8fafc;
       border: 1px dashed var(--primary);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       margin-bottom: 14px;
     }
@@ -359,7 +469,7 @@
 
     .alert {
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
       margin-bottom: 14px;
     }
@@ -372,26 +482,43 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
       color: #fff;
       padding: 12px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      z-index: 999;
-      max-width: 90%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 1100;
+      max-width: 92%;
       text-align: center;
+    }
+
+    /* Admin Header & Subnav */
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .admin-topbar span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .admin-subnav {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .filter-bar {
@@ -419,9 +546,9 @@
       gap: 8px;
       background: #f3f4f6;
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
@@ -429,10 +556,10 @@
       background: var(--danger-soft);
       color: var(--danger);
       border: none;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -444,21 +571,301 @@
       background: var(--danger);
       color: #fff;
     }
+
+    /* Floating Jump-to-Pay Pill on Mobile */
+    .floating-pay-pill {
+      display: none;
+    }
+
+    /* ========================================================
+       RESPONSIVE MOBILE (HP) & PWA STANDALONE OPTIMIZATIONS
+       ======================================================== */
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom));
+      }
+
+      .header {
+        padding: calc(18px + env(safe-area-inset-top)) 14px 28px;
+      }
+
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .header p {
+        font-size: 12px;
+      }
+
+      .container {
+        padding: 0 10px;
+      }
+
+      .card {
+        padding: 15px 14px;
+        border-radius: 13px;
+        margin-bottom: 12px;
+      }
+
+      /* Prevent iOS Safari auto-zoom on inputs */
+      input[type="text"],
+      input[type="number"],
+      input[type="password"],
+      input[type="date"],
+      input[type="month"],
+      select,
+      textarea {
+        font-size: 16px !important;
+        min-height: 44px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .kpi-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 15px;
+      }
+
+      .kpi-label {
+        margin-bottom: 0;
+        font-size: 13px;
+      }
+
+      .kpi-value {
+        font-size: 17px;
+      }
+
+      /* Horizontal Swipeable Admin Subnav */
+      .admin-subnav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-bottom: 12px;
+      }
+
+      .admin-subnav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .admin-subnav .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      /* Transform Data Tables into Clean Mobile Cards */
+      .mobile-card-table thead {
+        display: none;
+      }
+
+      .mobile-card-table,
+      .mobile-card-table tbody,
+      .mobile-card-table tr,
+      .mobile-card-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .mobile-card-table tr {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+
+      .mobile-card-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .mobile-card-table td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px dashed #f1f5f9;
+        text-align: right;
+        font-size: 13px;
+      }
+
+      .mobile-card-table td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      .mobile-card-table td::before {
+        content: attr(data-label);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+        padding-top: 1px;
+      }
+
+      .mobile-card-table td.td-full {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+        padding-top: 8px;
+      }
+
+      .mobile-card-table td.td-full::before {
+        display: none;
+      }
+
+      .mobile-card-table .action-group {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .mobile-card-table .action-group .btn {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Hide Top Tabs on Phone, Show Native Bottom Nav */
+      .nav-tabs {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      .bottom-nav-btn {
+        border: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 2px;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .bottom-nav-btn svg {
+        width: 22px;
+        height: 22px;
+        stroke-width: 2;
+      }
+
+      .bottom-nav-btn.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      .toast {
+        bottom: calc(var(--bottom-nav-h) + 14px + env(safe-area-inset-bottom));
+      }
+
+      .floating-pay-pill {
+        position: fixed;
+        bottom: calc(var(--bottom-nav-h) + 10px + env(safe-area-inset-bottom));
+        left: 12px;
+        right: 12px;
+        z-index: 950;
+        background: var(--primary);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(27, 94, 32, 0.32);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .floating-pay-pill button {
+        background: #fff;
+        color: var(--primary);
+        border: none;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <div id="offlineBanner" class="offline-banner hidden">
+    Mode Offline — Menampilkan data terakhir yang tersimpan di HP
+  </div>
+
   <header class="header">
     <div class="header-badge">DHARMA WANITA PERSATUAN</div>
     <h1 id="orgName">DWP Kemenag Kabupaten Pohuwato</h1>
-    <p>Sistem Informasi Iuran Bulanan &amp; Transparansi Kas Organisasi</p>
+    <p>Sistem Informasi Iuran Bulanan &amp; Transparansi Kas</p>
   </header>
 
   <main class="container">
+    <!-- Banner Pasang Aplikasi (PWA Install Prompt) -->
+    <div id="pwaInstallBanner" class="pwa-banner hidden">
+      <div class="pwa-banner-left">
+        <img src="icon-192.png" alt="Ikon Aplikasi" class="pwa-banner-icon" />
+        <div class="pwa-banner-text">
+          <strong>Pasang Aplikasi di HP</strong>
+          <span id="pwaInstallDesc">Buka lebih cepat dari layar utama tanpa browser.</span>
+        </div>
+      </div>
+      <div class="pwa-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnInstallPwa" onclick="installPwaApp()">Pasang</button>
+        <button type="button" class="btn-close-banner" aria-label="Tutup" onclick="tutupBannerPwa()">&times;</button>
+      </div>
+    </div>
+
+    <!-- Navigasi Atas (Desktop / Tablet) -->
     <nav class="nav-tabs">
-      <button class="nav-btn active" onclick="switchTab('anggota', this)">Cek &amp; Bayar Iuran</button>
-      <button class="nav-btn" onclick="switchTab('kas', this)">Transparansi Kas</button>
-      <button class="nav-btn" onclick="switchTab('admin', this)">Panel Bendahara</button>
+      <button class="nav-btn active" data-tab="anggota" onclick="switchTab('anggota')">Cek &amp; Bayar Iuran</button>
+      <button class="nav-btn" data-tab="kas" onclick="switchTab('kas')">Transparansi Kas</button>
+      <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Panel Bendahara</button>
     </nav>
 
     <!-- ==========================================
@@ -468,9 +875,9 @@
       <div class="card">
         <div class="card-title">Cek Tagihan Iuran Anggota</div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label for="searchInput">Masukkan NIP Suami (18 digit) atau Nomor WhatsApp</label>
+          <label for="searchInput">Nomor WhatsApp, NIP Suami (jika ASN), atau ID Anggota</label>
           <div class="search-row">
-            <input type="text" id="searchInput" placeholder="Contoh: 198504122010011005 atau 081244556677" onkeydown="if(event.key==='Enter') cariTagihan()" />
+            <input type="text" id="searchInput" placeholder="Contoh: 081244556677 atau DWP-001" onkeydown="if(event.key==='Enter') cariTagihan()" />
             <button class="btn btn-primary" id="btnCari" onclick="cariTagihan()">Cari</button>
           </div>
         </div>
@@ -484,8 +891,8 @@
           <div class="card-title" style="margin-top: 8px;">
             <span>Riwayat &amp; Tagihan Bulanan</span>
           </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
-            Centang bulan yang berstatus <strong>Belum Lunas</strong> di bawah ini untuk melakukan konfirmasi pembayaran.
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+            Centang bulan berstatus <strong>Belum Lunas</strong> di bawah ini untuk konfirmasi pembayaran.
           </p>
           <div id="daftarTagihanBox"></div>
         </div>
@@ -521,7 +928,7 @@
           <div class="form-group">
             <label for="fileBuktiBayar">Unggah Foto Bukti Transfer / Kwitansi</label>
             <input type="file" id="fileBuktiBayar" accept="image/*,application/pdf" />
-            <small style="color: var(--text-muted); font-size: 11px;">Format JPG/PNG/PDF. Foto akan dikompresi otomatis.</small>
+            <small style="color: var(--text-muted); font-size: 11.5px;">Format JPG/PNG/PDF. Foto dikompresi otomatis agar hemat kuota.</small>
           </div>
 
           <button class="btn btn-primary" style="width: 100%;" id="btnKirimBayar" onclick="kirimKonfirmasiBayar()">
@@ -556,7 +963,7 @@
           <button class="btn btn-outline btn-sm" onclick="muatDashboard(true)">Segarkan</button>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="mobile-card-table">
             <thead>
               <tr>
                 <th>Tanggal</th>
@@ -580,23 +987,27 @@
     <section id="tab-admin" class="hidden">
       <div id="adminLoginCard" class="card">
         <div class="card-title">Akses Bendahara DWP</div>
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom: 0;">
           <label for="pinInput">Masukkan PIN Bendahara</label>
           <div class="search-row">
-            <input type="password" id="pinInput" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') loginAdmin()" />
+            <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') loginAdmin()" />
             <button class="btn btn-primary" onclick="loginAdmin()">Masuk</button>
           </div>
         </div>
       </div>
 
       <div id="adminPanelWrap" class="hidden">
+        <div class="admin-topbar">
+          <span>Panel Bendahara DWP</span>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Keluar</button>
+        </div>
+
         <div class="admin-subnav">
           <button class="btn btn-primary btn-sm" id="subBtnVerif" onclick="switchAdminSub('verif')">Verifikasi Iuran</button>
           <button class="btn btn-outline btn-sm" id="subBtnAnggota" onclick="switchAdminSub('anggota')">Data Anggota</button>
           <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Kas Keluar</button>
           <button class="btn btn-outline btn-sm" id="subBtnGenerate" onclick="switchAdminSub('generate')">Tagihan Bulanan</button>
           <button class="btn btn-outline btn-sm" id="subBtnSetting" onclick="switchAdminSub('setting')">Pengaturan</button>
-          <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="logoutAdmin()">Keluar</button>
         </div>
 
         <!-- SUB 1: VERIFIKASI & KELOLA TAGIHAN -->
@@ -619,7 +1030,7 @@
           </div>
 
           <div class="table-wrap">
-            <table>
+            <table class="mobile-card-table">
               <thead>
                 <tr>
                   <th>Periode</th>
@@ -637,7 +1048,7 @@
           </div>
         </div>
 
-        <!-- SUB 2: INPUT, EDIT & HAPUS DATA ANGGOTA (FULL FRONTEND) -->
+        <!-- SUB 2: INPUT, EDIT & HAPUS DATA ANGGOTA (ASN & NON-ASN) -->
         <div id="admin-sub-anggota" class="hidden">
           <div class="card">
             <div class="card-title">
@@ -649,38 +1060,39 @@
 
             <div class="form-grid" style="margin-bottom: 12px;">
               <div class="form-group">
-                <label for="agtNama">Nama Lengkap Anggota (Istri) *</label>
+                <label for="agtNama">Nama Lengkap Anggota *</label>
                 <input type="text" id="agtNama" placeholder="Contoh: Ny. Siti Rahmawati" />
               </div>
               <div class="form-group">
-                <label for="agtSuami">Nama Suami (ASN Kemenag) *</label>
-                <input type="text" id="agtSuami" placeholder="Contoh: Ahmad Fauzi, S.Ag" />
+                <label for="agtSuami">Nama Suami *</label>
+                <input type="text" id="agtSuami" placeholder="Contoh: Ahmad Fauzi" />
               </div>
               <div class="form-group">
-                <label for="agtNip">NIP Suami (18 Digit)</label>
-                <input type="text" id="agtNip" placeholder="Contoh: 198504122010011005" />
+                <label for="agtGolongan">Status / Golongan Suami</label>
+                <select id="agtGolongan" onchange="onStatusSuamiChange()">
+                  <option value="Gol. I">PNS - Golongan I</option>
+                  <option value="Gol. II">PNS - Golongan II</option>
+                  <option value="Gol. III" selected>PNS - Golongan III</option>
+                  <option value="Gol. IV">PNS - Golongan IV</option>
+                  <option value="PPPK">PPPK</option>
+                  <option value="Non-ASN">Non-ASN (PPNPN / Honorer / Swasta)</option>
+                </select>
               </div>
               <div class="form-group">
-                <label for="agtWa">Nomor WhatsApp</label>
-                <input type="text" id="agtWa" placeholder="Contoh: 081244556677" />
+                <label for="agtNip" id="lblAgtNip">NIP Suami (18 Digit - Khusus ASN)</label>
+                <input type="text" id="agtNip" inputmode="numeric" placeholder="Kosongkan jika suami Non-ASN" />
+              </div>
+              <div class="form-group">
+                <label for="agtWa" id="lblAgtWa">Nomor WhatsApp (Wajib jika Non-ASN)</label>
+                <input type="text" id="agtWa" inputmode="tel" placeholder="Contoh: 081244556677" />
               </div>
               <div class="form-group">
                 <label for="agtUnit">Unit Kerja / Satker *</label>
                 <select id="agtUnit"></select>
               </div>
               <div class="form-group">
-                <label for="agtGolongan">Golongan Suami</label>
-                <select id="agtGolongan" onchange="autoNominalByGolongan()">
-                  <option value="I">Golongan I</option>
-                  <option value="II">Golongan II</option>
-                  <option value="III" selected>Golongan III</option>
-                  <option value="IV">Golongan IV</option>
-                  <option value="PPPK">PPPK / Non-PNS</option>
-                </select>
-              </div>
-              <div class="form-group">
                 <label for="agtNominal">Nominal Iuran Bulanan (Rp) *</label>
-                <input type="number" id="agtNominal" value="25000" min="0" />
+                <input type="number" id="agtNominal" inputmode="numeric" value="25000" min="0" />
               </div>
               <div class="form-group">
                 <label for="agtStatus">Status Keanggotaan</label>
@@ -702,15 +1114,15 @@
               <button class="btn btn-outline btn-sm" onclick="muatDataAdmin()">Refresh</button>
             </div>
             <div class="filter-bar">
-              <input type="text" id="cariAnggotaAdmin" placeholder="Cari nama anggota, suami, NIP, atau unit kerja..." oninput="renderTabelAdminAnggota()" />
+              <input type="text" id="cariAnggotaAdmin" placeholder="Cari nama, suami, NIP, No. WA, atau unit..." oninput="renderTabelAdminAnggota()" />
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="mobile-card-table">
                 <thead>
                   <tr>
                     <th>ID</th>
                     <th>Nama Anggota &amp; Suami</th>
-                    <th>NIP / WA</th>
+                    <th>NIP / No. WA</th>
                     <th>Unit Kerja</th>
                     <th>Iuran</th>
                     <th>Status</th>
@@ -749,7 +1161,7 @@
             <div class="form-grid" style="margin-bottom: 14px;">
               <div class="form-group">
                 <label for="keluarNominal">Nominal (Rp)</label>
-                <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
+                <input type="number" id="keluarNominal" inputmode="numeric" placeholder="Contoh: 350000" min="1" />
               </div>
               <div class="form-group">
                 <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
@@ -765,7 +1177,7 @@
           <div class="card">
             <div class="card-title">Kelola Riwayat Kas Keluar</div>
             <div class="table-wrap">
-              <table>
+              <table class="mobile-card-table">
                 <thead>
                   <tr>
                     <th>Tanggal</th>
@@ -793,7 +1205,7 @@
               <label for="genPeriode">Pilih Periode (Tahun-Bulan)</label>
               <input type="month" id="genPeriode" />
             </div>
-            <button class="btn btn-primary" id="btnGenManual" onclick="generateTagihanManual()">
+            <button class="btn btn-primary" style="width:100%;" id="btnGenManual" onclick="generateTagihanManual()">
               Buat Tagihan Massal Periode Ini
             </button>
           </div>
@@ -813,7 +1225,7 @@
                 <input type="month" id="satuanPeriode" />
               </div>
             </div>
-            <button class="btn btn-outline" id="btnGenSatuan" onclick="buatTagihanSatuan()">
+            <button class="btn btn-outline" style="width:100%;" id="btnGenSatuan" onclick="buatTagihanSatuan()">
               Buat Tagihan Anggota Ini
             </button>
           </div>
@@ -834,14 +1246,14 @@
               </div>
               <div class="form-group">
                 <label for="setNoRek">Nomor Rekening</label>
-                <input type="text" id="setNoRek" placeholder="Contoh: 7123456789" />
+                <input type="text" id="setNoRek" inputmode="numeric" placeholder="Contoh: 7123456789" />
               </div>
               <div class="form-group">
                 <label for="setAtasNama">Atas Nama Rekening</label>
                 <input type="text" id="setAtasNama" placeholder="Contoh: DWP Kemenag Kab. Pohuwato" />
               </div>
             </div>
-            <button class="btn btn-primary" id="btnSimpanSettingInfo" onclick="simpanPengaturanInfo()">
+            <button class="btn btn-primary" style="width:100%;" id="btnSimpanSettingInfo" onclick="simpanPengaturanInfo()">
               Simpan Identitas &amp; Rekening
             </button>
           </div>
@@ -849,7 +1261,7 @@
           <div class="card">
             <div class="card-title">Daftar Unit Kerja / Satker</div>
             <div class="search-row">
-              <input type="text" id="inputUnitBaru" placeholder="Tambah nama KUA / Madrasah / Seksi baru..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('unit_kerja')" />
+              <input type="text" id="inputUnitBaru" placeholder="Tambah KUA / Madrasah / Seksi..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('unit_kerja')" />
               <button class="btn btn-primary btn-sm" onclick="tambahOpsiSetting('unit_kerja')">Tambah</button>
             </div>
             <div class="chip-list" id="listUnitChips"></div>
@@ -858,7 +1270,7 @@
           <div class="card">
             <div class="card-title">Kategori Pengeluaran Kas</div>
             <div class="search-row">
-              <input type="text" id="inputKategoriBaru" placeholder="Tambah kategori pengeluaran baru..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('kategori_keluar')" />
+              <input type="text" id="inputKategoriBaru" placeholder="Tambah kategori pengeluaran..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('kategori_keluar')" />
               <button class="btn btn-primary btn-sm" onclick="tambahOpsiSetting('kategori_keluar')">Tambah</button>
             </div>
             <div class="chip-list" id="listKategoriChips"></div>
@@ -867,6 +1279,39 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Jump-to-Payment Pill (Mobile) -->
+  <div id="floatingPayPill" class="floating-pay-pill hidden">
+    <div style="font-size: 12.5px; line-height: 1.3;">
+      <strong id="floatingPayCount">0 bulan dipilih</strong>
+      <div id="floatingPayTotal" style="font-size: 14px; font-weight: 700;">Rp0</div>
+    </div>
+    <button type="button" onclick="scrollKeFormBayar()">Lanjut Bayar &darr;</button>
+  </div>
+
+  <!-- Navigasi Bawah Khusus HP (Mobile Bottom App Bar) -->
+  <nav class="bottom-nav" aria-label="Menu Utama">
+    <button class="bottom-nav-btn active" data-tab="anggota" onclick="switchTab('anggota')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <line x1="2" y1="10" x2="22" y2="10" />
+      </svg>
+      <span>Cek Iuran</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="kas" onclick="switchTab('kas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="1" x2="12" y2="23" />
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      </svg>
+      <span>Kas DWP</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="admin" onclick="switchTab('admin')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+      <span>Bendahara</span>
+    </button>
+  </nav>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -877,13 +1322,15 @@
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzLpogaX_7G-yxvrknBuPu4L_LO9XJomgOAfw99JMVY-SpLUs695muRroVKF8GVq8AS/exec';
 
     let appState = {
+      activeTab: 'anggota',
       dashboard: null,
       currentAnggota: null,
       currentTagihan: [],
       selectedIds: new Set(),
       adminPin: sessionStorage.getItem('dwp_admin_pin') || '',
       adminTagihan: [],
-      adminAnggota: []
+      adminAnggota: [],
+      deferredPrompt: null
     };
 
     const NAMA_BULAN = [
@@ -891,11 +1338,78 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
+    // ========================================================
+    // INISIALISASI PWA (SERVICE WORKER, INSTALL PROMPT, OFFLINE)
+    // ========================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      appState.deferredPrompt = e;
+      if (!sessionStorage.getItem('pwa_banner_closed')) {
+        document.getElementById('pwaInstallBanner').classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      appState.deferredPrompt = null;
+      document.getElementById('pwaInstallBanner').classList.add('hidden');
+      showToast('Aplikasi Kas DWP Pohuwato berhasil dipasang!');
+    });
+
+    function installPwaApp() {
+      if (appState.deferredPrompt) {
+        appState.deferredPrompt.prompt();
+        appState.deferredPrompt.userChoice.then(() => {
+          appState.deferredPrompt = null;
+          document.getElementById('pwaInstallBanner').classList.add('hidden');
+        });
+      }
+    }
+
+    function tutupBannerPwa() {
+      sessionStorage.setItem('pwa_banner_closed', '1');
+      document.getElementById('pwaInstallBanner').classList.add('hidden');
+    }
+
+    function updateOnlineStatus() {
+      const banner = document.getElementById('offlineBanner');
+      if (banner) {
+        banner.classList.toggle('hidden', navigator.onLine);
+      }
+    }
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
     document.addEventListener('DOMContentLoaded', () => {
+      updateOnlineStatus();
+
+      // Deteksi Safari iOS yang belum mode standalone untuk tampilkan panduan pasang
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isIos && !isStandalone && !sessionStorage.getItem('pwa_banner_closed')) {
+        document.getElementById('pwaInstallDesc').innerHTML = 'Ketuk ikon <strong>Bagikan (Share)</strong> lalu pilih <strong>Tambah ke Layar Utama</strong>.';
+        document.getElementById('btnInstallPwa').classList.add('hidden');
+        document.getElementById('pwaInstallBanner').classList.remove('hidden');
+      }
+
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('keluarTanggal').value = today;
       document.getElementById('genPeriode').value = today.substring(0, 7);
       document.getElementById('satuanPeriode').value = today.substring(0, 7);
+
+      // Muat cache lokal lebih dulu agar instan di HP
+      try {
+        const cached = localStorage.getItem('dwp_dashboard_cache');
+        if (cached) {
+          terapkanDataDashboard(JSON.parse(cached));
+        }
+      } catch (e) {}
 
       muatDashboard(false);
 
@@ -903,15 +1417,22 @@
         document.getElementById('adminLoginCard').classList.add('hidden');
         document.getElementById('adminPanelWrap').classList.remove('hidden');
       }
+
+      window.addEventListener('scroll', cekVisibilitasFloatingPay, { passive: true });
     });
 
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+
+      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+      });
 
       ['anggota', 'kas', 'admin'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
       });
+
+      cekVisibilitasFloatingPay();
 
       if (tabName === 'kas' && !appState.dashboard) {
         muatDashboard(true);
@@ -931,63 +1452,70 @@
         const data = await res.json();
         if (data.status !== 'success') throw new Error(data.message);
 
-        appState.dashboard = data;
+        try {
+          localStorage.setItem('dwp_dashboard_cache', JSON.stringify(data));
+        } catch (e) {}
 
-        if (data.info) {
-          if (data.info.Nama_Organisasi) {
-            document.getElementById('orgName').textContent = data.info.Nama_Organisasi;
-            document.getElementById('setNamaOrg').value = data.info.Nama_Organisasi;
-          }
-          document.getElementById('bankNama').textContent = data.info.Nama_Bank || '-';
-          document.getElementById('bankRek').textContent = data.info.Nomor_Rekening || '-';
-          document.getElementById('bankAn').textContent = 'a.n. ' + (data.info.Atas_Nama_Rekening || '-');
-
-          document.getElementById('setNamaBank').value = data.info.Nama_Bank || '';
-          document.getElementById('setNoRek').value = data.info.Nomor_Rekening || '';
-          document.getElementById('setAtasNama').value = data.info.Atas_Nama_Rekening || '';
-        }
-
-        document.getElementById('kpiMasuk').textContent = formatRupiah(data.ringkasan.total_masuk);
-        document.getElementById('kpiKeluar').textContent = formatRupiah(data.ringkasan.total_keluar);
-        document.getElementById('kpiSaldo').textContent = formatRupiah(data.ringkasan.saldo_akhir);
-
-        const tbody = document.getElementById('tabelRiwayatKeluar');
-        const listPublik = (data.riwayat_keluar || []).slice(0, 25);
-        if (listPublik.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
-        } else {
-          tbody.innerHTML = listPublik.map(item => `
-            <tr>
-              <td style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
-              <td><strong>${escapeHtml(item.kategori)}</strong></td>
-              <td>${escapeHtml(item.keterangan)}</td>
-              <td style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
-              <td>${item.nota ? `<a href="${escapeHtml(item.nota)}" target="_blank" rel="noopener">Lihat</a>` : '-'}</td>
-            </tr>
-          `).join('');
-        }
-
-        renderTabelAdminKasKeluar();
-
-        const katList = data.kategori_keluar || [];
-        document.getElementById('keluarKategori').innerHTML = katList.map(k =>
-          `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`
-        ).join('');
-
-        const unitList = data.unit_kerja || [];
-        document.getElementById('filterUnitAdmin').innerHTML = '<option value="ALL">Semua Unit Kerja</option>' +
-          unitList.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
-
-        document.getElementById('agtUnit').innerHTML = unitList.map(u =>
-          `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`
-        ).join('');
-
-        renderSettingChips(unitList, katList);
-
+        terapkanDataDashboard(data);
         if (showNotif) showToast('Data kas berhasil diperbarui.');
       } catch (err) {
         if (showNotif) showToast('Gagal memuat data: ' + err.message);
       }
+    }
+
+    function terapkanDataDashboard(data) {
+      appState.dashboard = data;
+
+      if (data.info) {
+        if (data.info.Nama_Organisasi) {
+          document.getElementById('orgName').textContent = data.info.Nama_Organisasi;
+          document.getElementById('setNamaOrg').value = data.info.Nama_Organisasi;
+        }
+        document.getElementById('bankNama').textContent = data.info.Nama_Bank || '-';
+        document.getElementById('bankRek').textContent = data.info.Nomor_Rekening || '-';
+        document.getElementById('bankAn').textContent = 'a.n. ' + (data.info.Atas_Nama_Rekening || '-');
+
+        document.getElementById('setNamaBank').value = data.info.Nama_Bank || '';
+        document.getElementById('setNoRek').value = data.info.Nomor_Rekening || '';
+        document.getElementById('setAtasNama').value = data.info.Atas_Nama_Rekening || '';
+      }
+
+      document.getElementById('kpiMasuk').textContent = formatRupiah(data.ringkasan.total_masuk);
+      document.getElementById('kpiKeluar').textContent = formatRupiah(data.ringkasan.total_keluar);
+      document.getElementById('kpiSaldo').textContent = formatRupiah(data.ringkasan.saldo_akhir);
+
+      const tbody = document.getElementById('tabelRiwayatKeluar');
+      const listPublik = (data.riwayat_keluar || []).slice(0, 25);
+      if (listPublik.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
+      } else {
+        tbody.innerHTML = listPublik.map(item => `
+          <tr>
+            <td data-label="Tanggal" style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
+            <td data-label="Kategori"><strong>${escapeHtml(item.kategori)}</strong></td>
+            <td data-label="Keterangan">${escapeHtml(item.keterangan)}</td>
+            <td data-label="Nominal" style="white-space:nowrap; font-weight:700; color:var(--primary);">${formatRupiah(item.nominal)}</td>
+            <td data-label="Nota">${item.nota ? `<a href="${escapeHtml(item.nota)}" target="_blank" rel="noopener">Lihat Nota</a>` : '-'}</td>
+          </tr>
+        `).join('');
+      }
+
+      renderTabelAdminKasKeluar();
+
+      const katList = data.kategori_keluar || [];
+      document.getElementById('keluarKategori').innerHTML = katList.map(k =>
+        `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`
+      ).join('');
+
+      const unitList = data.unit_kerja || [];
+      document.getElementById('filterUnitAdmin').innerHTML = '<option value="ALL">Semua Unit Kerja</option>' +
+        unitList.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+
+      document.getElementById('agtUnit').innerHTML = unitList.map(u =>
+        `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`
+      ).join('');
+
+      renderSettingChips(unitList, katList);
     }
 
     function renderSettingChips(unitList, katList) {
@@ -1012,7 +1540,7 @@
     async function cariTagihan() {
       const q = document.getElementById('searchInput').value.trim();
       if (!q) {
-        showToast('Masukkan NIP Suami atau Nomor WhatsApp terlebih dahulu.');
+        showToast('Masukkan Nomor WhatsApp, NIP Suami, atau ID Anggota terlebih dahulu.');
         return;
       }
 
@@ -1047,8 +1575,8 @@
     function renderProfilDanTagihan() {
       const a = appState.currentAnggota;
       document.getElementById('profilAnggotaBox').innerHTML = `
-        <div class="profile-item"><span>Nama Anggota</span><strong>${escapeHtml(a.nama_anggota)}</strong></div>
-        <div class="profile-item"><span>Nama Suami</span><strong>${escapeHtml(a.nama_suami)}</strong></div>
+        <div class="profile-item"><span>Nama Anggota (${escapeHtml(a.id_anggota)})</span><strong>${escapeHtml(a.nama_anggota)}</strong></div>
+        <div class="profile-item"><span>Nama Suami</span><strong>${escapeHtml(a.nama_suami || '-')}</strong></div>
         <div class="profile-item"><span>Unit Kerja</span><strong>${escapeHtml(a.unit_kerja)}</strong></div>
         <div class="profile-item"><span>Iuran Bulanan</span><strong>${formatRupiah(a.nominal_iuran)}</strong></div>
       `;
@@ -1071,10 +1599,10 @@
             <div class="bill-left">
               ${isBelum
                 ? `<input type="checkbox" onchange="togglePilihTagihan('${escapeHtml(t.id_tagihan)}', this.checked)" />`
-                : `<span style="width:18px; display:inline-block;"></span>`}
+                : `<span style="width:20px; display:inline-block;"></span>`}
               <div>
                 <div style="font-weight:700; font-size:14px;">${formatPeriodeIndo(t.periode)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${formatRupiah(t.nominal)}</div>
+                <div style="font-size:12.5px; color:var(--text-muted);">${formatRupiah(t.nominal)}</div>
               </div>
             </div>
             <span class="badge ${badgeClass}">${escapeHtml(t.status_bayar)}</span>
@@ -1098,6 +1626,7 @@
       const card = document.getElementById('formBayarCard');
       if (appState.selectedIds.size === 0) {
         card.classList.add('hidden');
+        cekVisibilitasFloatingPay();
         return;
       }
 
@@ -1108,7 +1637,34 @@
 
       document.getElementById('jumlahBulanDipilih').textContent = appState.selectedIds.size;
       document.getElementById('totalNominalBayar').textContent = formatRupiah(total);
+
+      document.getElementById('floatingPayCount').textContent = appState.selectedIds.size + ' bulan dipilih';
+      document.getElementById('floatingPayTotal').textContent = formatRupiah(total);
+
       card.classList.remove('hidden');
+      cekVisibilitasFloatingPay();
+    }
+
+    function cekVisibilitasFloatingPay() {
+      const pill = document.getElementById('floatingPayPill');
+      const card = document.getElementById('formBayarCard');
+      if (!pill || !card) return;
+
+      if (appState.activeTab !== 'anggota' || appState.selectedIds.size === 0 || card.classList.contains('hidden')) {
+        pill.classList.add('hidden');
+        return;
+      }
+
+      const rect = card.getBoundingClientRect();
+      const isCardVisible = rect.top < window.innerHeight - 100;
+      pill.classList.toggle('hidden', isCardVisible);
+    }
+
+    function scrollKeFormBayar() {
+      const card = document.getElementById('formBayarCard');
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function salinRekening() {
@@ -1258,15 +1814,17 @@
 
         return `
           <tr>
-            <td style="white-space:nowrap;">${formatPeriodeIndo(item.periode)}</td>
-            <td>
-              <strong>${escapeHtml(item.nama_anggota)}</strong>
-              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(item.unit_kerja)}</div>
+            <td data-label="Periode" style="white-space:nowrap;"><strong>${formatPeriodeIndo(item.periode)}</strong></td>
+            <td data-label="Anggota">
+              <div>
+                <strong>${escapeHtml(item.nama_anggota)}</strong>
+                <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(item.unit_kerja)}</div>
+              </div>
             </td>
-            <td style="white-space:nowrap;">${formatRupiah(item.nominal)}</td>
-            <td><span class="badge ${badgeClass}">${escapeHtml(item.status_bayar)}</span></td>
-            <td>${item.bukti_link ? `<a href="${escapeHtml(item.bukti_link)}" target="_blank" rel="noopener">Bukti</a>` : '-'}</td>
-            <td>
+            <td data-label="Nominal" style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
+            <td data-label="Status"><span class="badge ${badgeClass}">${escapeHtml(item.status_bayar)}</span></td>
+            <td data-label="Bukti">${item.bukti_link ? `<a href="${escapeHtml(item.bukti_link)}" target="_blank" rel="noopener">Lihat Bukti</a>` : '-'}</td>
+            <td class="td-full">
               <div class="action-group">
                 ${item.status_bayar !== 'Lunas'
                   ? `<button class="btn btn-success btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'terima')">Terima</button>`
@@ -1282,12 +1840,46 @@
       }).join('');
     }
 
-    // --- KELOLA ANGGOTA (TAMBAH, EDIT, HAPUS) ---
-    function autoNominalByGolongan() {
-      if (document.getElementById('editIdAnggota').value) return;
+    // --- KELOLA ANGGOTA (ASN & NON-ASN: TAMBAH, EDIT, HAPUS) ---
+    function normalisasiSelectGolongan(val) {
+      const v = String(val || '').trim();
+      const mapLegacy = { 'I': 'Gol. I', 'II': 'Gol. II', 'III': 'Gol. III', 'IV': 'Gol. IV' };
+      return mapLegacy[v] || v || 'Gol. III';
+    }
+
+    function formatLabelGolongan(val) {
+      const v = String(val || '').trim();
+      if (!v) return '-';
+      if (['I', 'II', 'III', 'IV'].includes(v)) return 'Gol. ' + v;
+      return v;
+    }
+
+    function onStatusSuamiChange() {
       const gol = document.getElementById('agtGolongan').value;
-      const mapTarif = { 'I': 15000, 'II': 15000, 'III': 25000, 'IV': 35000, 'PPPK': 20000 };
-      document.getElementById('agtNominal').value = mapTarif[gol] || 25000;
+      const isNonAsn = gol === 'Non-ASN';
+
+      document.getElementById('lblAgtNip').textContent = isNonAsn
+        ? 'NIP Suami (Kosongkan - Suami Non-ASN)'
+        : 'NIP Suami (18 Digit - Khusus ASN)';
+      document.getElementById('agtNip').placeholder = isNonAsn
+        ? 'Tidak perlu diisi untuk Non-ASN'
+        : 'Contoh: 198504122010011005';
+
+      document.getElementById('lblAgtWa').textContent = isNonAsn
+        ? 'Nomor WhatsApp * (Wajib untuk Non-ASN)'
+        : 'Nomor WhatsApp (Disarankan)';
+
+      if (!document.getElementById('editIdAnggota').value) {
+        const mapTarif = {
+          'Gol. I': 15000,
+          'Gol. II': 15000,
+          'Gol. III': 25000,
+          'Gol. IV': 35000,
+          'PPPK': 20000,
+          'Non-ASN': 15000
+        };
+        document.getElementById('agtNominal').value = mapTarif[gol] || 25000;
+      }
     }
 
     function mulaiEditAnggota(idAnggota) {
@@ -1301,10 +1893,12 @@
 
       document.getElementById('agtNama').value = agt.nama_anggota || '';
       document.getElementById('agtSuami').value = agt.nama_suami || '';
+      document.getElementById('agtGolongan').value = normalisasiSelectGolongan(agt.golongan);
+      onStatusSuamiChange();
+
       document.getElementById('agtNip').value = agt.nip_suami || '';
       document.getElementById('agtWa').value = agt.no_wa || '';
       document.getElementById('agtUnit').value = agt.unit_kerja || '';
-      document.getElementById('agtGolongan').value = agt.golongan || 'III';
       document.getElementById('agtNominal').value = agt.nominal_iuran || 0;
       document.getElementById('agtStatus').value = agt.status || 'Aktif';
 
@@ -1321,9 +1915,10 @@
       document.getElementById('agtSuami').value = '';
       document.getElementById('agtNip').value = '';
       document.getElementById('agtWa').value = '';
-      document.getElementById('agtGolongan').value = 'III';
+      document.getElementById('agtGolongan').value = 'Gol. III';
       document.getElementById('agtNominal').value = '25000';
       document.getElementById('agtStatus').value = 'Aktif';
+      onStatusSuamiChange();
     }
 
     async function simpanAnggota() {
@@ -1339,6 +1934,16 @@
 
       if (!nama_anggota || !nama_suami || !unit_kerja) {
         showToast('Nama Anggota, Nama Suami, dan Unit Kerja wajib diisi.');
+        return;
+      }
+
+      if (golongan === 'Non-ASN' && !no_wa) {
+        showToast('Untuk suami Non-ASN (tanpa NIP), Nomor WhatsApp wajib diisi untuk pencarian tagihan.');
+        return;
+      }
+
+      if (!nip_suami && !no_wa) {
+        showToast('Isi minimal Nomor WhatsApp atau NIP Suami agar anggota dapat mengecek tagihan.');
         return;
       }
 
@@ -1390,6 +1995,8 @@
           String(a.nama_anggota).toLowerCase().includes(keyword) ||
           String(a.nama_suami).toLowerCase().includes(keyword) ||
           String(a.nip_suami).toLowerCase().includes(keyword) ||
+          String(a.no_wa).toLowerCase().includes(keyword) ||
+          String(a.golongan).toLowerCase().includes(keyword) ||
           String(a.unit_kerja).toLowerCase().includes(keyword)
         );
       });
@@ -1403,21 +2010,25 @@
 
       tbody.innerHTML = list.map(a => `
         <tr>
-          <td style="white-space:nowrap;"><strong>${escapeHtml(a.id_anggota)}</strong></td>
-          <td>
-            <strong>${escapeHtml(a.nama_anggota)}</strong>
-            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(a.nama_suami)} (Gol. ${escapeHtml(a.golongan || '-')})</div>
+          <td data-label="ID Anggota" style="white-space:nowrap;"><strong>${escapeHtml(a.id_anggota)}</strong></td>
+          <td data-label="Nama">
+            <div>
+              <strong>${escapeHtml(a.nama_anggota)}</strong>
+              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(a.nama_suami)} (${escapeHtml(formatLabelGolongan(a.golongan))})</div>
+            </div>
           </td>
-          <td style="font-size:12px;">
-            <div>${escapeHtml(a.nip_suami || '-')}</div>
-            <div style="color:var(--text-muted);">${escapeHtml(a.no_wa || '-')}</div>
+          <td data-label="NIP / WA" style="font-size:12px;">
+            <div>
+              <div>${a.nip_suami ? escapeHtml(a.nip_suami) : '<span style="color:var(--text-muted); font-style:italic;">Non-ASN (Tanpa NIP)</span>'}</div>
+              <div style="color:var(--text-muted);">${escapeHtml(a.no_wa || '-')}</div>
+            </div>
           </td>
-          <td>${escapeHtml(a.unit_kerja)}</td>
-          <td style="white-space:nowrap;">${formatRupiah(a.nominal_iuran)}</td>
-          <td>
+          <td data-label="Unit Kerja">${escapeHtml(a.unit_kerja)}</td>
+          <td data-label="Iuran" style="white-space:nowrap; font-weight:600;">${formatRupiah(a.nominal_iuran)}</td>
+          <td data-label="Status">
             <span class="badge ${a.status === 'Aktif' ? 'badge-lunas' : 'badge-nonaktif'}">${escapeHtml(a.status)}</span>
           </td>
-          <td>
+          <td class="td-full">
             <div class="action-group">
               <button class="btn btn-info btn-sm" onclick="mulaiEditAnggota('${escapeHtml(a.id_anggota)}')">Edit</button>
               <button class="btn btn-danger btn-sm" onclick="hapusAnggota('${escapeHtml(a.id_anggota)}', '${escapeHtml(a.nama_anggota)}')">Hapus</button>
@@ -1462,14 +2073,18 @@
 
       tbody.innerHTML = list.map(item => `
         <tr>
-          <td style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
-          <td>
-            <strong>${escapeHtml(item.kategori)}</strong>
-            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.keterangan)}</div>
+          <td data-label="Tanggal" style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
+          <td data-label="Rincian">
+            <div>
+              <strong>${escapeHtml(item.kategori)}</strong>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.keterangan)}</div>
+            </div>
           </td>
-          <td style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
-          <td>
-            <button class="btn btn-danger btn-sm" onclick="hapusKasKeluar('${escapeHtml(item.id)}')">Hapus</button>
+          <td data-label="Nominal" style="white-space:nowrap; font-weight:700;">${formatRupiah(item.nominal)}</td>
+          <td class="td-full">
+            <div class="action-group">
+              <button class="btn btn-danger btn-sm" onclick="hapusKasKeluar('${escapeHtml(item.id)}')">Hapus</button>
+            </div>
           </td>
         </tr>
       `).join('');
