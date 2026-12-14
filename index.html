@@ -39,7 +39,6 @@
       padding-bottom: 48px;
     }
 
-    /* Header */
     .header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
@@ -70,9 +69,8 @@
       opacity: 0.9;
     }
 
-    /* Container & Navigation */
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: -18px auto 0;
       padding: 0 14px;
     }
@@ -110,7 +108,6 @@
       color: var(--primary);
     }
 
-    /* Card */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -131,7 +128,6 @@
       gap: 8px;
     }
 
-    /* Form Elements */
     .form-group {
       margin-bottom: 14px;
     }
@@ -189,42 +185,21 @@
       transition: opacity 0.2s, transform 0.1s;
     }
 
-    .btn:active {
-      transform: scale(0.99);
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .action-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    .btn-success {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    /* Profile Grid */
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -248,7 +223,6 @@
       color: var(--text);
     }
 
-    /* Tagihan List */
     .bill-item {
       display: flex;
       align-items: center;
@@ -260,10 +234,7 @@
       gap: 10px;
     }
 
-    .bill-item.selectable {
-      cursor: pointer;
-    }
-
+    .bill-item.selectable { cursor: pointer; }
     .bill-item.selectable:hover {
       border-color: var(--primary-light);
       background: #fafffb;
@@ -291,22 +262,10 @@
       white-space: nowrap;
     }
 
-    .badge-lunas {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .badge-lunas { background: var(--primary-soft); color: var(--primary); }
+    .badge-verif { background: var(--accent-soft); color: var(--accent); }
+    .badge-belum { background: var(--danger-soft); color: var(--danger); }
 
-    .badge-verif {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge-belum {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    /* Bank Info Box */
     .bank-box {
       background: #f8fafc;
       border: 1px dashed var(--primary);
@@ -324,7 +283,6 @@
       margin-top: 6px;
     }
 
-    /* KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -358,14 +316,9 @@
       color: var(--text);
     }
 
-    .kpi-card.highlight .kpi-value {
-      color: var(--primary);
-    }
+    .kpi-card.highlight .kpi-value { color: var(--primary); }
 
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
@@ -386,7 +339,6 @@
       white-space: nowrap;
     }
 
-    /* Alerts & Helpers */
     .hidden { display: none !important; }
 
     .alert {
@@ -454,12 +406,10 @@
   </header>
 
   <main class="container">
-    <!-- Peringatan konfigurasi URL GAS -->
     <div id="configWarning" class="alert alert-warn hidden">
       <strong>Konfigurasi Diperlukan:</strong> Tempelkan URL Web App Google Apps Script Anda pada variabel <code>GAS_URL</code> di dalam file <code>index.html</code> agar terhubung ke Google Sheets.
     </div>
 
-    <!-- Navigasi Utama -->
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchTab('anggota', this)">Cek &amp; Bayar Iuran</button>
       <button class="nav-btn" onclick="switchTab('kas', this)">Transparansi Kas</button>
@@ -481,7 +431,6 @@
         </div>
       </div>
 
-      <!-- Hasil Pencarian Anggota -->
       <div id="hasilAnggotaWrap" class="hidden">
         <div class="card">
           <div class="card-title">Profil Anggota</div>
@@ -496,7 +445,6 @@
           <div id="daftarTagihanBox"></div>
         </div>
 
-        <!-- Form Konfirmasi Pembayaran (Muncul saat >= 1 tagihan dicentang) -->
         <div id="formBayarCard" class="card hidden">
           <div class="card-title">Konfirmasi Pembayaran Iuran</div>
 
@@ -585,7 +533,6 @@
          TAB 3: PANEL BENDAHARA (ADMIN)
          ========================================== -->
     <section id="tab-admin" class="hidden">
-      <!-- Form Login PIN -->
       <div id="adminLoginCard" class="card">
         <div class="card-title">Akses Bendahara DWP</div>
         <div class="form-group">
@@ -597,16 +544,16 @@
         </div>
       </div>
 
-      <!-- Dashboard Admin Setelah Login -->
       <div id="adminPanelWrap" class="hidden">
         <div class="admin-subnav">
           <button class="btn btn-primary btn-sm" id="subBtnVerif" onclick="switchAdminSub('verif')">Verifikasi Iuran</button>
-          <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Input Kas Keluar</button>
+          <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Kas Keluar</button>
           <button class="btn btn-outline btn-sm" id="subBtnGenerate" onclick="switchAdminSub('generate')">Tagihan Bulanan</button>
+          <button class="btn btn-outline btn-sm" id="subBtnAnggota" onclick="switchAdminSub('anggota')">Data Anggota</button>
           <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="logoutAdmin()">Keluar</button>
         </div>
 
-        <!-- Sub 1: Verifikasi Pembayaran -->
+        <!-- Sub 1: Verifikasi & Hapus Tagihan -->
         <div id="admin-sub-verif" class="card">
           <div class="card-title">
             <span>Daftar Tagihan &amp; Verifikasi</span>
@@ -644,38 +591,59 @@
           </div>
         </div>
 
-        <!-- Sub 2: Input Kas Keluar -->
-        <div id="admin-sub-keluar" class="card hidden">
-          <div class="card-title">Catat Pengeluaran Kas DWP</div>
+        <!-- Sub 2: Input & Hapus Kas Keluar -->
+        <div id="admin-sub-keluar" class="hidden">
+          <div class="card">
+            <div class="card-title">Catat Pengeluaran Kas DWP</div>
 
-          <div class="form-group">
-            <label for="keluarTanggal">Tanggal Pengeluaran</label>
-            <input type="date" id="keluarTanggal" />
+            <div class="form-group">
+              <label for="keluarTanggal">Tanggal Pengeluaran</label>
+              <input type="date" id="keluarTanggal" />
+            </div>
+
+            <div class="form-group">
+              <label for="keluarKategori">Kategori Pengeluaran</label>
+              <select id="keluarKategori"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="keluarKeterangan">Keterangan Rincian</label>
+              <input type="text" id="keluarKeterangan" placeholder="Contoh: Konsumsi rapat persiapan HAB Kemenag" />
+            </div>
+
+            <div class="form-group">
+              <label for="keluarNominal">Nominal (Rp)</label>
+              <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
+            </div>
+
+            <div class="form-group">
+              <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
+              <input type="file" id="keluarNota" accept="image/*,application/pdf" />
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" id="btnSimpanKeluar" onclick="simpanKasKeluar()">
+              Simpan Pengeluaran Kas
+            </button>
           </div>
 
-          <div class="form-group">
-            <label for="keluarKategori">Kategori Pengeluaran</label>
-            <select id="keluarKategori"></select>
+          <div class="card">
+            <div class="card-title">Kelola Riwayat Kas Keluar</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Kategori &amp; Keterangan</th>
+                    <th>Nominal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelAdminKasKeluar">
+                  <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Memuat data...</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-
-          <div class="form-group">
-            <label for="keluarKeterangan">Keterangan Rincian</label>
-            <input type="text" id="keluarKeterangan" placeholder="Contoh: Konsumsi rapat persiapan HAB Kemenag" />
-          </div>
-
-          <div class="form-group">
-            <label for="keluarNominal">Nominal (Rp)</label>
-            <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
-          </div>
-
-          <div class="form-group">
-            <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
-            <input type="file" id="keluarNota" accept="image/*,application/pdf" />
-          </div>
-
-          <button class="btn btn-primary" style="width:100%;" id="btnSimpanKeluar" onclick="simpanKasKeluar()">
-            Simpan Pengeluaran Kas
-          </button>
         </div>
 
         <!-- Sub 3: Generate Tagihan Manual -->
@@ -692,6 +660,30 @@
             Buat Tagihan Periode Ini
           </button>
         </div>
+
+        <!-- Sub 4: Kelola / Hapus Data Anggota -->
+        <div id="admin-sub-anggota" class="card hidden">
+          <div class="card-title">
+            <span>Daftar Anggota Terdaftar</span>
+            <button class="btn btn-outline btn-sm" onclick="muatDataAdmin()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama Anggota &amp; Suami</th>
+                  <th>Unit Kerja</th>
+                  <th>Iuran</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelAdminAnggota">
+                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -700,7 +692,7 @@
 
   <script>
     // ========================================================
-    // KONFIGURASI UTAMA: TEMPEL URL WEB APP GAS ANDA DI SINI
+    // KONFIGURASI UTAMA: URL WEB APP GAS DWP KEMENAG POHUWATO
     // ========================================================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzLpogaX_7G-yxvrknBuPu4L_LO9XJomgOAfw99JMVY-SpLUs695muRroVKF8GVq8AS/exec';
 
@@ -710,7 +702,8 @@
       currentTagihan: [],
       selectedIds: new Set(),
       adminPin: sessionStorage.getItem('dwp_admin_pin') || '',
-      adminTagihan: []
+      adminTagihan: [],
+      adminAnggota: []
     };
 
     const NAMA_BULAN = [
@@ -718,7 +711,6 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    // Inisialisasi saat halaman dibuka
     document.addEventListener('DOMContentLoaded', () => {
       if (!GAS_URL || GAS_URL.includes('PASTE_URL_WEB_APP')) {
         document.getElementById('configWarning').classList.remove('hidden');
@@ -736,7 +728,6 @@
       }
     });
 
-    // Navigasi Tab Utama
     function switchTab(tabName, btnEl) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
@@ -750,6 +741,7 @@
       }
       if (tabName === 'admin' && appState.adminPin) {
         muatDataAdmin();
+        renderTabelAdminKasKeluar();
       }
     }
 
@@ -765,7 +757,6 @@
 
         appState.dashboard = data;
 
-        // Update Info Organisasi & Rekening
         if (data.info) {
           if (data.info.Nama_Organisasi) {
             document.getElementById('orgName').textContent = data.info.Nama_Organisasi;
@@ -775,17 +766,16 @@
           document.getElementById('bankAn').textContent = 'a.n. ' + (data.info.Atas_Nama_Rekening || '-');
         }
 
-        // Update KPI Kas
         document.getElementById('kpiMasuk').textContent = formatRupiah(data.ringkasan.total_masuk);
         document.getElementById('kpiKeluar').textContent = formatRupiah(data.ringkasan.total_keluar);
         document.getElementById('kpiSaldo').textContent = formatRupiah(data.ringkasan.saldo_akhir);
 
-        // Render Tabel Riwayat Kas Keluar
         const tbody = document.getElementById('tabelRiwayatKeluar');
-        if (!data.riwayat_keluar || data.riwayat_keluar.length === 0) {
+        const listPublik = (data.riwayat_keluar || []).slice(0, 20);
+        if (listPublik.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
         } else {
-          tbody.innerHTML = data.riwayat_keluar.map(item => `
+          tbody.innerHTML = listPublik.map(item => `
             <tr>
               <td style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
               <td><strong>${escapeHtml(item.kategori)}</strong></td>
@@ -796,7 +786,8 @@
           `).join('');
         }
 
-        // Isi Dropdown Kategori & Unit Kerja di Panel Admin
+        renderTabelAdminKasKeluar();
+
         const selKat = document.getElementById('keluarKategori');
         selKat.innerHTML = (data.kategori_keluar || []).map(k =>
           `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`
@@ -966,7 +957,7 @@
 
         showToast(data.message);
         fileInput.value = '';
-        await cariTagihan(); // Muat ulang status terbaru
+        await cariTagihan();
       } catch (err) {
         showToast('Gagal mengirim: ' + err.message);
       } finally {
@@ -990,6 +981,7 @@
         sessionStorage.setItem('dwp_admin_pin', pin);
         document.getElementById('adminLoginCard').classList.add('hidden');
         document.getElementById('adminPanelWrap').classList.remove('hidden');
+        renderTabelAdminKasKeluar();
       } else {
         appState.adminPin = '';
       }
@@ -1004,7 +996,7 @@
     }
 
     function switchAdminSub(sub) {
-      ['verif', 'keluar', 'generate'].forEach(s => {
+      ['verif', 'keluar', 'generate', 'anggota'].forEach(s => {
         document.getElementById('admin-sub-' + s).classList.toggle('hidden', s !== sub);
         const btn = document.getElementById('subBtn' + s.charAt(0).toUpperCase() + s.slice(1));
         btn.className = s === sub ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
@@ -1020,7 +1012,9 @@
           return false;
         }
         appState.adminTagihan = data.tagihan || [];
+        appState.adminAnggota = data.anggota || [];
         renderTabelAdmin();
+        renderTabelAdminAnggota();
         return true;
       } catch (err) {
         showToast('Gagal memuat data admin: ' + err.message);
@@ -1059,17 +1053,70 @@
             <td style="white-space:nowrap;">${formatRupiah(item.nominal)}</td>
             <td><span class="badge ${badgeClass}">${escapeHtml(item.status_bayar)}</span></td>
             <td>${item.bukti_link ? `<a href="${escapeHtml(item.bukti_link)}" target="_blank" rel="noopener">Bukti</a>` : '-'}</td>
-            <td style="white-space:nowrap;">
-              ${item.status_bayar !== 'Lunas'
-                ? `<button class="btn btn-success btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'terima')">Terima</button>`
-                : ''}
-              ${item.status_bayar === 'Menunggu Verifikasi'
-                ? `<button class="btn btn-danger btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'tolak')">Tolak</button>`
-                : ''}
+            <td>
+              <div class="action-group">
+                ${item.status_bayar !== 'Lunas'
+                  ? `<button class="btn btn-success btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'terima')">Terima</button>`
+                  : ''}
+                ${item.status_bayar === 'Menunggu Verifikasi'
+                  ? `<button class="btn btn-warning btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'tolak')">Tolak</button>`
+                  : ''}
+                <button class="btn btn-danger btn-sm" onclick="hapusTagihan('${escapeHtml(item.id_tagihan)}')">Hapus</button>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
+    }
+
+    function renderTabelAdminKasKeluar() {
+      const tbody = document.getElementById('tabelAdminKasKeluar');
+      if (!tbody) return;
+
+      const list = (appState.dashboard && appState.dashboard.riwayat_keluar) ? appState.dashboard.riwayat_keluar : [];
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => `
+        <tr>
+          <td style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
+          <td>
+            <strong>${escapeHtml(item.kategori)}</strong>
+            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.keterangan)}</div>
+          </td>
+          <td style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="hapusKasKeluar('${escapeHtml(item.id)}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTabelAdminAnggota() {
+      const tbody = document.getElementById('tabelAdminAnggota');
+      if (!tbody) return;
+
+      if (appState.adminAnggota.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data anggota.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = appState.adminAnggota.map(a => `
+        <tr>
+          <td style="white-space:nowrap;"><strong>${escapeHtml(a.id_anggota)}</strong></td>
+          <td>
+            <strong>${escapeHtml(a.nama_anggota)}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(a.nama_suami)}</div>
+          </td>
+          <td>${escapeHtml(a.unit_kerja)}</td>
+          <td style="white-space:nowrap;">${formatRupiah(a.nominal_iuran)}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="hapusAnggota('${escapeHtml(a.id_anggota)}', '${escapeHtml(a.nama_anggota)}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
     }
 
     async function verifikasiTagihan(idTagihan, keputusan) {
@@ -1091,9 +1138,32 @@
 
         showToast(data.message);
         await muatDataAdmin();
-        muatDashboard(false);
+        await muatDashboard(false);
       } catch (err) {
         showToast('Gagal verifikasi: ' + err.message);
+      }
+    }
+
+    async function hapusTagihan(idTagihan) {
+      if (!confirm(`Hapus permanen tagihan ${idTagihan} beserta catatan pembayarannya?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'hapus_tagihan',
+            pin: appState.adminPin,
+            id_tagihan: idTagihan
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+        await muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menghapus tagihan: ' + err.message);
       }
     }
 
@@ -1138,12 +1208,56 @@
         document.getElementById('keluarKeterangan').value = '';
         document.getElementById('keluarNominal').value = '';
         fileInput.value = '';
-        muatDashboard(false);
+        await muatDashboard(false);
       } catch (err) {
         showToast('Gagal menyimpan kas keluar: ' + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Pengeluaran Kas';
+      }
+    }
+
+    async function hapusKasKeluar(idKeluar) {
+      if (!confirm(`Hapus permanen data pengeluaran ${idKeluar}?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'hapus_kas_keluar',
+            pin: appState.adminPin,
+            id_keluar: idKeluar
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menghapus pengeluaran: ' + err.message);
+      }
+    }
+
+    async function hapusAnggota(idAnggota, namaAnggota) {
+      if (!confirm(`Hapus anggota ${namaAnggota} (${idAnggota}) dari Master Anggota?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'hapus_anggota',
+            pin: appState.adminPin,
+            id_anggota: idAnggota
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+      } catch (err) {
+        showToast('Gagal menghapus anggota: ' + err.message);
       }
     }
 
@@ -1197,7 +1311,6 @@
           return;
         }
 
-        // Kompresi foto gambar maksimal lebar/tinggi 1200px (JPEG 75%)
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
