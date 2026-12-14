@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Iuran & Kas - DWP Kemenag Kab. Pohuwato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --primary-soft: #e8f5e9;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 24px 16px 32px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Container & Navigation */
+    .container {
+      max-width: 860px;
+      margin: -18px auto 0;
+      padding: 0 14px;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn:hover:not(.active) {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-row input {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Profile Grid */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--primary-soft);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .profile-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .profile-item strong {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Tagihan List */
+    .bill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .bill-item.selectable {
+      cursor: pointer;
+    }
+
+    .bill-item.selectable:hover {
+      border-color: var(--primary-light);
+      background: #fafffb;
+    }
+
+    .bill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bill-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-lunas {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-verif {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-belum {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Bank Info Box */
+    .bank-box {
+      background: #f8fafc;
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.highlight {
+      background: var(--primary-soft);
+      border-color: #bbf7d0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-card.highlight .kpi-value {
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Alerts & Helpers */
+    .hidden { display: none !important; }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .alert-warn {
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .admin-subnav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar select {
+      flex: 1;
+      min-width: 150px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-badge">DHARMA WANITA PERSATUAN</div>
+    <h1 id="orgName">DWP Kemenag Kabupaten Pohuwato</h1>
+    <p>Sistem Informasi Iuran Bulanan &amp; Transparansi Kas Organisasi</p>
+  </header>
+
+  <main class="container">
+    <!-- Peringatan konfigurasi URL GAS -->
+    <div id="configWarning" class="alert alert-warn hidden">
+      <strong>Konfigurasi Diperlukan:</strong> Tempelkan URL Web App Google Apps Script Anda pada variabel <code>GAS_URL</code> di dalam file <code>index.html</code> agar terhubung ke Google Sheets.
+    </div>
+
+    <!-- Navigasi Utama -->
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('anggota', this)">Cek &amp; Bayar Iuran</button>
+      <button class="nav-btn" onclick="switchTab('kas', this)">Transparansi Kas</button>
+      <button class="nav-btn" onclick="switchTab('admin', this)">Panel Bendahara</button>
+    </nav>
+
+    <!-- ==========================================
+         TAB 1: CEK & BAYAR IURAN ANGGOTA
+         ========================================== -->
+    <section id="tab-anggota">
+      <div class="card">
+        <div class="card-title">Cek Tagihan Iuran Anggota</div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="searchInput">Masukkan NIP Suami (18 digit) atau Nomor WhatsApp</label>
+          <div class="search-row">
+            <input type="text" id="searchInput" placeholder="Contoh: 198504122010011005 atau 081244556677" onkeydown="if(event.key==='Enter') cariTagihan()" />
+            <button class="btn btn-primary" id="btnCari" onclick="cariTagihan()">Cari</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Pencarian Anggota -->
+      <div id="hasilAnggotaWrap" class="hidden">
+        <div class="card">
+          <div class="card-title">Profil Anggota</div>
+          <div class="profile-grid" id="profilAnggotaBox"></div>
+
+          <div class="card-title" style="margin-top: 8px;">
+            <span>Riwayat &amp; Tagihan Bulanan</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+            Centang bulan yang berstatus <strong>Belum Lunas</strong> di bawah ini untuk melakukan konfirmasi pembayaran.
+          </p>
+          <div id="daftarTagihanBox"></div>
+        </div>
+
+        <!-- Form Konfirmasi Pembayaran (Muncul saat >= 1 tagihan dicentang) -->
+        <div id="formBayarCard" class="card hidden">
+          <div class="card-title">Konfirmasi Pembayaran Iuran</div>
+
+          <div class="bank-box">
+            <div style="font-size: 12px; color: var(--text-muted);">Transfer ke Rekening Resmi Organisasi:</div>
+            <div style="font-weight: 700; font-size: 15px; margin-top: 2px;" id="bankNama">-</div>
+            <div class="bank-row">
+              <div>
+                <strong style="font-size: 16px; color: var(--primary);" id="bankRek">-</strong>
+                <div style="font-size: 12px;" id="bankAn">a.n. -</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="salinRekening()">Salin No. Rek</button>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            Total yang harus dibayar (<span id="jumlahBulanDipilih">0</span> bulan):
+            <strong style="font-size: 16px; display: block; margin-top: 2px;" id="totalNominalBayar">Rp0</strong>
+          </div>
+
+          <div class="form-group">
+            <label for="metodeBayar">Metode Pembayaran</label>
+            <select id="metodeBayar">
+              <option value="Transfer">Transfer Bank / Mobile Banking</option>
+              <option value="Tunai">Tunai ke Bendahara</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fileBuktiBayar">Unggah Foto Bukti Transfer / Kwitansi</label>
+            <input type="file" id="fileBuktiBayar" accept="image/*,application/pdf" />
+            <small style="color: var(--text-muted); font-size: 11px;">Format JPG/PNG/PDF. Foto akan dikompresi otomatis.</small>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%;" id="btnKirimBayar" onclick="kirimKonfirmasiBayar()">
+            Kirim Konfirmasi Pembayaran
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: TRANSPARANSI KAS PUBLIK
+         ========================================== -->
+    <section id="tab-kas" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Kas Masuk</div>
+          <div class="kpi-value" id="kpiMasuk">Rp0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Kas Keluar</div>
+          <div class="kpi-value" id="kpiKeluar">Rp0</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Saldo Akhir Kas DWP</div>
+          <div class="kpi-value" id="kpiSaldo">Rp0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Riwayat Pengeluaran Kas Terbaru</span>
+          <button class="btn btn-outline btn-sm" onclick="muatDashboard(true)">Segarkan</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kategori</th>
+                <th>Keterangan</th>
+                <th>Nominal</th>
+                <th>Nota</th>
+              </tr>
+            </thead>
+            <tbody id="tabelRiwayatKeluar">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Memuat data kas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: PANEL BENDAHARA (ADMIN)
+         ========================================== -->
+    <section id="tab-admin" class="hidden">
+      <!-- Form Login PIN -->
+      <div id="adminLoginCard" class="card">
+        <div class="card-title">Akses Bendahara DWP</div>
+        <div class="form-group">
+          <label for="pinInput">Masukkan PIN Bendahara</label>
+          <div class="search-row">
+            <input type="password" id="pinInput" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') loginAdmin()" />
+            <button class="btn btn-primary" onclick="loginAdmin()">Masuk</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Admin Setelah Login -->
+      <div id="adminPanelWrap" class="hidden">
+        <div class="admin-subnav">
+          <button class="btn btn-primary btn-sm" id="subBtnVerif" onclick="switchAdminSub('verif')">Verifikasi Iuran</button>
+          <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Input Kas Keluar</button>
+          <button class="btn btn-outline btn-sm" id="subBtnGenerate" onclick="switchAdminSub('generate')">Tagihan Bulanan</button>
+          <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="logoutAdmin()">Keluar</button>
+        </div>
+
+        <!-- Sub 1: Verifikasi Pembayaran -->
+        <div id="admin-sub-verif" class="card">
+          <div class="card-title">
+            <span>Daftar Tagihan &amp; Verifikasi</span>
+            <button class="btn btn-outline btn-sm" onclick="muatDataAdmin()">Refresh</button>
+          </div>
+
+          <div class="filter-bar">
+            <select id="filterStatusAdmin" onchange="renderTabelAdmin()">
+              <option value="Menunggu Verifikasi" selected>Menunggu Verifikasi</option>
+              <option value="Belum Lunas">Belum Lunas</option>
+              <option value="Lunas">Lunas</option>
+              <option value="ALL">Semua Status</option>
+            </select>
+            <select id="filterUnitAdmin" onchange="renderTabelAdmin()">
+              <option value="ALL">Semua Unit Kerja</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Nama Anggota &amp; Unit</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                  <th>Bukti</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelAdminTagihan">
+                <tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub 2: Input Kas Keluar -->
+        <div id="admin-sub-keluar" class="card hidden">
+          <div class="card-title">Catat Pengeluaran Kas DWP</div>
+
+          <div class="form-group">
+            <label for="keluarTanggal">Tanggal Pengeluaran</label>
+            <input type="date" id="keluarTanggal" />
+          </div>
+
+          <div class="form-group">
+            <label for="keluarKategori">Kategori Pengeluaran</label>
+            <select id="keluarKategori"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="keluarKeterangan">Keterangan Rincian</label>
+            <input type="text" id="keluarKeterangan" placeholder="Contoh: Konsumsi rapat persiapan HAB Kemenag" />
+          </div>
+
+          <div class="form-group">
+            <label for="keluarNominal">Nominal (Rp)</label>
+            <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
+            <input type="file" id="keluarNota" accept="image/*,application/pdf" />
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" id="btnSimpanKeluar" onclick="simpanKasKeluar()">
+            Simpan Pengeluaran Kas
+          </button>
+        </div>
+
+        <!-- Sub 3: Generate Tagihan Manual -->
+        <div id="admin-sub-generate" class="card hidden">
+          <div class="card-title">Buat Tagihan Bulanan Manual</div>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Sistem otomatis membuat tagihan tiap tanggal 1. Gunakan tombol ini jika ingin membuat tagihan untuk periode tertentu secara manual (anggota yang sudah memiliki tagihan pada periode tersebut tidak akan terduplikasi).
+          </p>
+          <div class="form-group">
+            <label for="genPeriode">Pilih Periode (Tahun-Bulan)</label>
+            <input type="month" id="genPeriode" />
+          </div>
+          <button class="btn btn-primary" id="btnGenManual" onclick="generateTagihanManual()">
+            Buat Tagihan Periode Ini
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ========================================================
+    // KONFIGURASI UTAMA: TEMPEL URL WEB APP GAS ANDA DI SINI
+    // ========================================================
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzLpogaX_7G-yxvrknBuPu4L_LO9XJomgOAfw99JMVY-SpLUs695muRroVKF8GVq8AS/exec';
+
+    let appState = {
+      dashboard: null,
+      currentAnggota: null,
+      currentTagihan: [],
+      selectedIds: new Set(),
+      adminPin: sessionStorage.getItem('dwp_admin_pin') || '',
+      adminTagihan: []
+    };
+
+    const NAMA_BULAN = [
+      '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    // Inisialisasi saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!GAS_URL || GAS_URL.includes('PASTE_URL_WEB_APP')) {
+        document.getElementById('configWarning').classList.remove('hidden');
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('keluarTanggal').value = today;
+      document.getElementById('genPeriode').value = today.substring(0, 7);
+
+      muatDashboard(false);
+
+      if (appState.adminPin) {
+        document.getElementById('adminLoginCard').classList.add('hidden');
+        document.getElementById('adminPanelWrap').classList.remove('hidden');
+      }
+    });
+
+    // Navigasi Tab Utama
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      ['anggota', 'kas', 'admin'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+
+      if (tabName === 'kas' && !appState.dashboard) {
+        muatDashboard(true);
+      }
+      if (tabName === 'admin' && appState.adminPin) {
+        muatDataAdmin();
+      }
+    }
+
+    // ========================================================
+    // 1. MUAT DATA DASHBOARD & PENGATURAN
+    // ========================================================
+    async function muatDashboard(showNotif) {
+      if (GAS_URL.includes('PASTE_URL_WEB_APP')) return;
+      try {
+        const res = await fetch(`${GAS_URL}?action=dashboard`);
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        appState.dashboard = data;
+
+        // Update Info Organisasi & Rekening
+        if (data.info) {
+          if (data.info.Nama_Organisasi) {
+            document.getElementById('orgName').textContent = data.info.Nama_Organisasi;
+          }
+          document.getElementById('bankNama').textContent = data.info.Nama_Bank || '-';
+          document.getElementById('bankRek').textContent = data.info.Nomor_Rekening || '-';
+          document.getElementById('bankAn').textContent = 'a.n. ' + (data.info.Atas_Nama_Rekening || '-');
+        }
+
+        // Update KPI Kas
+        document.getElementById('kpiMasuk').textContent = formatRupiah(data.ringkasan.total_masuk);
+        document.getElementById('kpiKeluar').textContent = formatRupiah(data.ringkasan.total_keluar);
+        document.getElementById('kpiSaldo').textContent = formatRupiah(data.ringkasan.saldo_akhir);
+
+        // Render Tabel Riwayat Kas Keluar
+        const tbody = document.getElementById('tabelRiwayatKeluar');
+        if (!data.riwayat_keluar || data.riwayat_keluar.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
+        } else {
+          tbody.innerHTML = data.riwayat_keluar.map(item => `
+            <tr>
+              <td style="white-space:nowrap;">${escapeHtml(item.tanggal)}</td>
+              <td><strong>${escapeHtml(item.kategori)}</strong></td>
+              <td>${escapeHtml(item.keterangan)}</td>
+              <td style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
+              <td>${item.nota ? `<a href="${escapeHtml(item.nota)}" target="_blank" rel="noopener">Lihat</a>` : '-'}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Isi Dropdown Kategori & Unit Kerja di Panel Admin
+        const selKat = document.getElementById('keluarKategori');
+        selKat.innerHTML = (data.kategori_keluar || []).map(k =>
+          `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`
+        ).join('');
+
+        const selUnit = document.getElementById('filterUnitAdmin');
+        selUnit.innerHTML = '<option value="ALL">Semua Unit Kerja</option>' +
+          (data.unit_kerja || []).map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+
+        if (showNotif) showToast('Data kas berhasil diperbarui.');
+      } catch (err) {
+        if (showNotif) showToast('Gagal memuat data: ' + err.message);
+      }
+    }
+
+    // ========================================================
+    // 2. CEK TAGIHAN & KONFIRMASI BAYAR ANGGOTA
+    // ========================================================
+    async function cariTagihan() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) {
+        showToast('Masukkan NIP Suami atau Nomor WhatsApp terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnCari');
+      btn.disabled = true;
+      btn.textContent = 'Mencari...';
+
+      try {
+        const res = await fetch(`${GAS_URL}?action=cek_tagihan&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        if (data.status !== 'success') {
+          document.getElementById('hasilAnggotaWrap').classList.add('hidden');
+          showToast(data.message || 'Data tidak ditemukan.');
+          return;
+        }
+
+        appState.currentAnggota = data.anggota;
+        appState.currentTagihan = data.tagihan || [];
+        appState.selectedIds.clear();
+
+        renderProfilDanTagihan();
+        document.getElementById('hasilAnggotaWrap').classList.remove('hidden');
+      } catch (err) {
+        showToast('Terjadi kesalahan koneksi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cari';
+      }
+    }
+
+    function renderProfilDanTagihan() {
+      const a = appState.currentAnggota;
+      document.getElementById('profilAnggotaBox').innerHTML = `
+        <div class="profile-item"><span>Nama Anggota</span><strong>${escapeHtml(a.nama_anggota)}</strong></div>
+        <div class="profile-item"><span>Nama Suami</span><strong>${escapeHtml(a.nama_suami)}</strong></div>
+        <div class="profile-item"><span>Unit Kerja</span><strong>${escapeHtml(a.unit_kerja)}</strong></div>
+        <div class="profile-item"><span>Iuran Bulanan</span><strong>${formatRupiah(a.nominal_iuran)}</strong></div>
+      `;
+
+      const box = document.getElementById('daftarTagihanBox');
+      if (appState.currentTagihan.length === 0) {
+        box.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Belum ada catatan tagihan.</p>';
+        updateRingkasanBayar();
+        return;
+      }
+
+      box.innerHTML = appState.currentTagihan.map(t => {
+        const isBelum = t.status_bayar === 'Belum Lunas';
+        const badgeClass = t.status_bayar === 'Lunas'
+          ? 'badge-lunas'
+          : (t.status_bayar === 'Menunggu Verifikasi' ? 'badge-verif' : 'badge-belum');
+
+        return `
+          <label class="bill-item ${isBelum ? 'selectable' : ''}">
+            <div class="bill-left">
+              ${isBelum
+                ? `<input type="checkbox" onchange="togglePilihTagihan('${escapeHtml(t.id_tagihan)}', this.checked)" />`
+                : `<span style="width:18px; display:inline-block;"></span>`}
+              <div>
+                <div style="font-weight:700; font-size:14px;">${formatPeriodeIndo(t.periode)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${formatRupiah(t.nominal)}</div>
+              </div>
+            </div>
+            <span class="badge ${badgeClass}">${escapeHtml(t.status_bayar)}</span>
+          </label>
+        `;
+      }).join('');
+
+      updateRingkasanBayar();
+    }
+
+    function togglePilihTagihan(idTagihan, checked) {
+      if (checked) {
+        appState.selectedIds.add(idTagihan);
+      } else {
+        appState.selectedIds.delete(idTagihan);
+      }
+      updateRingkasanBayar();
+    }
+
+    function updateRingkasanBayar() {
+      const card = document.getElementById('formBayarCard');
+      if (appState.selectedIds.size === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      let total = 0;
+      appState.currentTagihan.forEach(t => {
+        if (appState.selectedIds.has(t.id_tagihan)) total += Number(t.nominal || 0);
+      });
+
+      document.getElementById('jumlahBulanDipilih').textContent = appState.selectedIds.size;
+      document.getElementById('totalNominalBayar').textContent = formatRupiah(total);
+      card.classList.remove('hidden');
+    }
+
+    function salinRekening() {
+      const rek = document.getElementById('bankRek').textContent.trim();
+      if (!rek || rek === '-') return;
+      navigator.clipboard.writeText(rek).then(() => {
+        showToast('Nomor rekening ' + rek + ' disalin.');
+      });
+    }
+
+    async function kirimKonfirmasiBayar() {
+      if (appState.selectedIds.size === 0) {
+        showToast('Pilih minimal satu bulan tagihan.');
+        return;
+      }
+
+      const fileInput = document.getElementById('fileBuktiBayar');
+      const metode = document.getElementById('metodeBayar').value;
+
+      if (metode === 'Transfer' && (!fileInput.files || !fileInput.files[0])) {
+        showToast('Silakan unggah foto bukti transfer terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnKirimBayar');
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah & Mengirim...';
+
+      try {
+        let filePayload = {};
+        if (fileInput.files && fileInput.files[0]) {
+          filePayload = await prosesFileUpload(fileInput.files[0]);
+        }
+
+        const payload = {
+          action: 'konfirmasi_bayar',
+          id_tagihan_list: Array.from(appState.selectedIds),
+          metode: metode,
+          ...filePayload
+        };
+
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        fileInput.value = '';
+        await cariTagihan(); // Muat ulang status terbaru
+      } catch (err) {
+        showToast('Gagal mengirim: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Konfirmasi Pembayaran';
+      }
+    }
+
+    // ========================================================
+    // 3. PANEL BENDAHARA (ADMIN)
+    // ========================================================
+    async function loginAdmin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      if (!pin) {
+        showToast('Masukkan PIN Bendahara.');
+        return;
+      }
+      appState.adminPin = pin;
+      const ok = await muatDataAdmin();
+      if (ok) {
+        sessionStorage.setItem('dwp_admin_pin', pin);
+        document.getElementById('adminLoginCard').classList.add('hidden');
+        document.getElementById('adminPanelWrap').classList.remove('hidden');
+      } else {
+        appState.adminPin = '';
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('dwp_admin_pin');
+      appState.adminPin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('adminPanelWrap').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.remove('hidden');
+    }
+
+    function switchAdminSub(sub) {
+      ['verif', 'keluar', 'generate'].forEach(s => {
+        document.getElementById('admin-sub-' + s).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById('subBtn' + s.charAt(0).toUpperCase() + s.slice(1));
+        btn.className = s === sub ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+      });
+    }
+
+    async function muatDataAdmin() {
+      try {
+        const res = await fetch(`${GAS_URL}?action=admin_data&pin=${encodeURIComponent(appState.adminPin)}`);
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'PIN salah.');
+          return false;
+        }
+        appState.adminTagihan = data.tagihan || [];
+        renderTabelAdmin();
+        return true;
+      } catch (err) {
+        showToast('Gagal memuat data admin: ' + err.message);
+        return false;
+      }
+    }
+
+    function renderTabelAdmin() {
+      const fStatus = document.getElementById('filterStatusAdmin').value;
+      const fUnit = document.getElementById('filterUnitAdmin').value;
+
+      const filtered = appState.adminTagihan.filter(item => {
+        const matchStatus = fStatus === 'ALL' || item.status_bayar === fStatus;
+        const matchUnit = fUnit === 'ALL' || item.unit_kerja === fUnit;
+        return matchStatus && matchUnit;
+      });
+
+      const tbody = document.getElementById('tabelAdminTagihan');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Tidak ada data sesuai filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const badgeClass = item.status_bayar === 'Lunas'
+          ? 'badge-lunas'
+          : (item.status_bayar === 'Menunggu Verifikasi' ? 'badge-verif' : 'badge-belum');
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${formatPeriodeIndo(item.periode)}</td>
+            <td>
+              <strong>${escapeHtml(item.nama_anggota)}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(item.unit_kerja)}</div>
+            </td>
+            <td style="white-space:nowrap;">${formatRupiah(item.nominal)}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(item.status_bayar)}</span></td>
+            <td>${item.bukti_link ? `<a href="${escapeHtml(item.bukti_link)}" target="_blank" rel="noopener">Bukti</a>` : '-'}</td>
+            <td style="white-space:nowrap;">
+              ${item.status_bayar !== 'Lunas'
+                ? `<button class="btn btn-success btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'terima')">Terima</button>`
+                : ''}
+              ${item.status_bayar === 'Menunggu Verifikasi'
+                ? `<button class="btn btn-danger btn-sm" onclick="verifikasiTagihan('${escapeHtml(item.id_tagihan)}', 'tolak')">Tolak</button>`
+                : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function verifikasiTagihan(idTagihan, keputusan) {
+      const label = keputusan === 'terima' ? 'menyetujui (Lunas)' : 'menolak';
+      if (!confirm(`Yakin ingin ${label} tagihan ${idTagihan}?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'verifikasi_bayar',
+            pin: appState.adminPin,
+            id_tagihan: idTagihan,
+            keputusan: keputusan
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+        muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal verifikasi: ' + err.message);
+      }
+    }
+
+    async function simpanKasKeluar() {
+      const tanggal = document.getElementById('keluarTanggal').value;
+      const kategori = document.getElementById('keluarKategori').value;
+      const keterangan = document.getElementById('keluarKeterangan').value.trim();
+      const nominal = Number(document.getElementById('keluarNominal').value || 0);
+      const fileInput = document.getElementById('keluarNota');
+
+      if (!tanggal || !kategori || !keterangan || nominal <= 0) {
+        showToast('Lengkapi tanggal, kategori, keterangan, dan nominal pengeluaran.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanKeluar');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        let filePayload = {};
+        if (fileInput.files && fileInput.files[0]) {
+          filePayload = await prosesFileUpload(fileInput.files[0]);
+        }
+
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'tambah_kas_keluar',
+            pin: appState.adminPin,
+            tanggal: tanggal,
+            kategori: kategori,
+            keterangan: keterangan,
+            nominal: nominal,
+            ...filePayload
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        document.getElementById('keluarKeterangan').value = '';
+        document.getElementById('keluarNominal').value = '';
+        fileInput.value = '';
+        muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menyimpan kas keluar: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Pengeluaran Kas';
+      }
+    }
+
+    async function generateTagihanManual() {
+      const periode = document.getElementById('genPeriode').value;
+      if (!periode) {
+        showToast('Pilih periode bulan terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenManual');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'generate_tagihan_manual',
+            pin: appState.adminPin,
+            periode: periode
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+      } catch (err) {
+        showToast('Gagal membuat tagihan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buat Tagihan Periode Ini';
+      }
+    }
+
+    // ========================================================
+    // 4. UTILITAS KOMPRESI GAMBAR & FORMATTER
+    // ========================================================
+    function prosesFileUpload(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            file_base64: reader.result,
+            file_name: file.name,
+            mime_type: file.type || 'application/octet-stream'
+          });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        // Kompresi foto gambar maksimal lebar/tinggi 1200px (JPEG 75%)
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX_SIZE = 1200;
+            let w = img.width;
+            let h = img.height;
+            if (w > MAX_SIZE || h > MAX_SIZE) {
+              if (w > h) {
+                h = Math.round((h * MAX_SIZE) / w);
+                w = MAX_SIZE;
+              } else {
+                w = Math.round((w * MAX_SIZE) / h);
+                h = MAX_SIZE;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+            resolve({
+              file_base64: compressedDataUrl,
+              file_name: file.name.replace(/\.[^/.]+$/, '') + '.jpg',
+              mime_type: 'image/jpeg'
+            });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatRupiah(angka) {
+      return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function formatPeriodeIndo(periode) {
+      const parts = String(periode || '').split('-');
+      if (parts.length < 2) return periode;
+      const bulanIdx = parseInt(parts[1], 10);
+      return (NAMA_BULAN[bulanIdx] || parts[1]) + ' ' + parts[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+  </script>
+</body>
+</html>
