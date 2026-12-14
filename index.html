@@ -16,6 +16,8 @@
       --accent-soft: #fef3c7;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
       --bg: #f4f7f5;
       --surface: #ffffff;
       --text: #1f2937;
@@ -70,7 +72,7 @@
     }
 
     .container {
-      max-width: 880px;
+      max-width: 920px;
       margin: -18px auto 0;
       padding: 0 14px;
     }
@@ -126,10 +128,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
     .form-group {
       margin-bottom: 14px;
+    }
+
+    .form-grid .form-group {
+      margin-bottom: 0;
     }
 
     label {
@@ -191,8 +204,10 @@
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .btn-success { background: #16a34a; color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
     .btn-warning { background: #d97706; color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-secondary { background: #6b7280; color: #fff; }
 
     .action-group {
       display: flex;
@@ -265,6 +280,7 @@
     .badge-lunas { background: var(--primary-soft); color: var(--primary); }
     .badge-verif { background: var(--accent-soft); color: var(--accent); }
     .badge-belum { background: var(--danger-soft); color: var(--danger); }
+    .badge-nonaktif { background: #f3f4f6; color: #4b5563; }
 
     .bank-box {
       background: #f8fafc;
@@ -348,12 +364,6 @@
       margin-bottom: 14px;
     }
 
-    .alert-warn {
-      background: var(--accent-soft);
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
-
     .alert-info {
       background: #eff6ff;
       color: #1e40af;
@@ -379,7 +389,7 @@
 
     .admin-subnav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
@@ -391,9 +401,48 @@
       margin-bottom: 12px;
     }
 
-    .filter-bar select {
+    .filter-bar select, .filter-bar input {
       flex: 1;
       min-width: 150px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .chip-del {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip-del:hover {
+      background: var(--danger);
+      color: #fff;
     }
   </style>
 </head>
@@ -406,10 +455,6 @@
   </header>
 
   <main class="container">
-    <div id="configWarning" class="alert alert-warn hidden">
-      <strong>Konfigurasi Diperlukan:</strong> Tempelkan URL Web App Google Apps Script Anda pada variabel <code>GAS_URL</code> di dalam file <code>index.html</code> agar terhubung ke Google Sheets.
-    </div>
-
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchTab('anggota', this)">Cek &amp; Bayar Iuran</button>
       <button class="nav-btn" onclick="switchTab('kas', this)">Transparansi Kas</button>
@@ -530,7 +575,7 @@
     </section>
 
     <!-- ==========================================
-         TAB 3: PANEL BENDAHARA (ADMIN)
+         TAB 3: PANEL BENDAHARA (ADMIN - FULL FRONTEND)
          ========================================== -->
     <section id="tab-admin" class="hidden">
       <div id="adminLoginCard" class="card">
@@ -547,13 +592,14 @@
       <div id="adminPanelWrap" class="hidden">
         <div class="admin-subnav">
           <button class="btn btn-primary btn-sm" id="subBtnVerif" onclick="switchAdminSub('verif')">Verifikasi Iuran</button>
+          <button class="btn btn-outline btn-sm" id="subBtnAnggota" onclick="switchAdminSub('anggota')">Data Anggota</button>
           <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Kas Keluar</button>
           <button class="btn btn-outline btn-sm" id="subBtnGenerate" onclick="switchAdminSub('generate')">Tagihan Bulanan</button>
-          <button class="btn btn-outline btn-sm" id="subBtnAnggota" onclick="switchAdminSub('anggota')">Data Anggota</button>
+          <button class="btn btn-outline btn-sm" id="subBtnSetting" onclick="switchAdminSub('setting')">Pengaturan</button>
           <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="logoutAdmin()">Keluar</button>
         </div>
 
-        <!-- Sub 1: Verifikasi & Hapus Tagihan -->
+        <!-- SUB 1: VERIFIKASI & KELOLA TAGIHAN -->
         <div id="admin-sub-verif" class="card">
           <div class="card-title">
             <span>Daftar Tagihan &amp; Verifikasi</span>
@@ -591,19 +637,108 @@
           </div>
         </div>
 
-        <!-- Sub 2: Input & Hapus Kas Keluar -->
+        <!-- SUB 2: INPUT, EDIT & HAPUS DATA ANGGOTA (FULL FRONTEND) -->
+        <div id="admin-sub-anggota" class="hidden">
+          <div class="card">
+            <div class="card-title">
+              <span id="formAnggotaTitle">Tambah Anggota DWP Baru</span>
+              <button type="button" id="btnBatalEditAnggota" class="btn btn-secondary btn-sm hidden" onclick="resetFormAnggota()">Batal Edit</button>
+            </div>
+
+            <input type="hidden" id="editIdAnggota" value="" />
+
+            <div class="form-grid" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label for="agtNama">Nama Lengkap Anggota (Istri) *</label>
+                <input type="text" id="agtNama" placeholder="Contoh: Ny. Siti Rahmawati" />
+              </div>
+              <div class="form-group">
+                <label for="agtSuami">Nama Suami (ASN Kemenag) *</label>
+                <input type="text" id="agtSuami" placeholder="Contoh: Ahmad Fauzi, S.Ag" />
+              </div>
+              <div class="form-group">
+                <label for="agtNip">NIP Suami (18 Digit)</label>
+                <input type="text" id="agtNip" placeholder="Contoh: 198504122010011005" />
+              </div>
+              <div class="form-group">
+                <label for="agtWa">Nomor WhatsApp</label>
+                <input type="text" id="agtWa" placeholder="Contoh: 081244556677" />
+              </div>
+              <div class="form-group">
+                <label for="agtUnit">Unit Kerja / Satker *</label>
+                <select id="agtUnit"></select>
+              </div>
+              <div class="form-group">
+                <label for="agtGolongan">Golongan Suami</label>
+                <select id="agtGolongan" onchange="autoNominalByGolongan()">
+                  <option value="I">Golongan I</option>
+                  <option value="II">Golongan II</option>
+                  <option value="III" selected>Golongan III</option>
+                  <option value="IV">Golongan IV</option>
+                  <option value="PPPK">PPPK / Non-PNS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="agtNominal">Nominal Iuran Bulanan (Rp) *</label>
+                <input type="number" id="agtNominal" value="25000" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="agtStatus">Status Keanggotaan</label>
+                <select id="agtStatus">
+                  <option value="Aktif" selected>Aktif</option>
+                  <option value="Nonaktif">Nonaktif (Pindah / Pensiun)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" id="btnSimpanAnggota" onclick="simpanAnggota()">
+              Simpan Data Anggota
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Daftar Anggota Terdaftar (<span id="jumlahAnggotaCount">0</span>)</span>
+              <button class="btn btn-outline btn-sm" onclick="muatDataAdmin()">Refresh</button>
+            </div>
+            <div class="filter-bar">
+              <input type="text" id="cariAnggotaAdmin" placeholder="Cari nama anggota, suami, NIP, atau unit kerja..." oninput="renderTabelAdminAnggota()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama Anggota &amp; Suami</th>
+                    <th>NIP / WA</th>
+                    <th>Unit Kerja</th>
+                    <th>Iuran</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelAdminAnggota">
+                  <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Memuat data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB 3: INPUT & HAPUS KAS KELUAR -->
         <div id="admin-sub-keluar" class="hidden">
           <div class="card">
             <div class="card-title">Catat Pengeluaran Kas DWP</div>
 
-            <div class="form-group">
-              <label for="keluarTanggal">Tanggal Pengeluaran</label>
-              <input type="date" id="keluarTanggal" />
-            </div>
-
-            <div class="form-group">
-              <label for="keluarKategori">Kategori Pengeluaran</label>
-              <select id="keluarKategori"></select>
+            <div class="form-grid" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label for="keluarTanggal">Tanggal Pengeluaran</label>
+                <input type="date" id="keluarTanggal" />
+              </div>
+              <div class="form-group">
+                <label for="keluarKategori">Kategori Pengeluaran</label>
+                <select id="keluarKategori"></select>
+              </div>
             </div>
 
             <div class="form-group">
@@ -611,14 +746,15 @@
               <input type="text" id="keluarKeterangan" placeholder="Contoh: Konsumsi rapat persiapan HAB Kemenag" />
             </div>
 
-            <div class="form-group">
-              <label for="keluarNominal">Nominal (Rp)</label>
-              <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
-            </div>
-
-            <div class="form-group">
-              <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
-              <input type="file" id="keluarNota" accept="image/*,application/pdf" />
+            <div class="form-grid" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label for="keluarNominal">Nominal (Rp)</label>
+                <input type="number" id="keluarNominal" placeholder="Contoh: 350000" min="1" />
+              </div>
+              <div class="form-group">
+                <label for="keluarNota">Foto Nota / Kuitansi (Opsional)</label>
+                <input type="file" id="keluarNota" accept="image/*,application/pdf" />
+              </div>
             </div>
 
             <button class="btn btn-primary" style="width:100%;" id="btnSimpanKeluar" onclick="simpanKasKeluar()">
@@ -646,42 +782,86 @@
           </div>
         </div>
 
-        <!-- Sub 3: Generate Tagihan Manual -->
-        <div id="admin-sub-generate" class="card hidden">
-          <div class="card-title">Buat Tagihan Bulanan Manual</div>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-            Sistem otomatis membuat tagihan tiap tanggal 1. Gunakan tombol ini jika ingin membuat tagihan untuk periode tertentu secara manual (anggota yang sudah memiliki tagihan pada periode tersebut tidak akan terduplikasi).
-          </p>
-          <div class="form-group">
-            <label for="genPeriode">Pilih Periode (Tahun-Bulan)</label>
-            <input type="month" id="genPeriode" />
+        <!-- SUB 4: GENERATE TAGIHAN BULANAN & SATUAN -->
+        <div id="admin-sub-generate" class="hidden">
+          <div class="card">
+            <div class="card-title">Buat Tagihan Bulanan Massal (Semua Anggota Aktif)</div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              Sistem otomatis membuat tagihan tiap tanggal 1. Gunakan tombol ini untuk membuat tagihan seluruh anggota berstatus <strong>Aktif</strong> pada periode tertentu (anggota yang sudah punya tagihan di periode tersebut tidak akan terduplikasi).
+            </p>
+            <div class="form-group">
+              <label for="genPeriode">Pilih Periode (Tahun-Bulan)</label>
+              <input type="month" id="genPeriode" />
+            </div>
+            <button class="btn btn-primary" id="btnGenManual" onclick="generateTagihanManual()">
+              Buat Tagihan Massal Periode Ini
+            </button>
           </div>
-          <button class="btn btn-primary" id="btnGenManual" onclick="generateTagihanManual()">
-            Buat Tagihan Periode Ini
-          </button>
+
+          <div class="card">
+            <div class="card-title">Buat Tagihan Satuan (Per Anggota)</div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              Gunakan jika ada anggota baru yang didaftarkan di tengah bulan dan perlu dibuatkan tagihan bulan berjalan.
+            </p>
+            <div class="form-grid" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label for="satuanAnggota">Pilih Anggota</label>
+                <select id="satuanAnggota"></select>
+              </div>
+              <div class="form-group">
+                <label for="satuanPeriode">Periode (Tahun-Bulan)</label>
+                <input type="month" id="satuanPeriode" />
+              </div>
+            </div>
+            <button class="btn btn-outline" id="btnGenSatuan" onclick="buatTagihanSatuan()">
+              Buat Tagihan Anggota Ini
+            </button>
+          </div>
         </div>
 
-        <!-- Sub 4: Kelola / Hapus Data Anggota -->
-        <div id="admin-sub-anggota" class="card hidden">
-          <div class="card-title">
-            <span>Daftar Anggota Terdaftar</span>
-            <button class="btn btn-outline btn-sm" onclick="muatDataAdmin()">Refresh</button>
+        <!-- SUB 5: PENGATURAN ORGANISASI, REKENING, UNIT KERJA & KATEGORI -->
+        <div id="admin-sub-setting" class="hidden">
+          <div class="card">
+            <div class="card-title">Identitas Organisasi &amp; Rekening Bank DWP</div>
+            <div class="form-grid" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label for="setNamaOrg">Nama Organisasi</label>
+                <input type="text" id="setNamaOrg" placeholder="DWP Kemenag Kabupaten Pohuwato" />
+              </div>
+              <div class="form-group">
+                <label for="setNamaBank">Nama Bank</label>
+                <input type="text" id="setNamaBank" placeholder="Contoh: Bank BSI / Bank BRI" />
+              </div>
+              <div class="form-group">
+                <label for="setNoRek">Nomor Rekening</label>
+                <input type="text" id="setNoRek" placeholder="Contoh: 7123456789" />
+              </div>
+              <div class="form-group">
+                <label for="setAtasNama">Atas Nama Rekening</label>
+                <input type="text" id="setAtasNama" placeholder="Contoh: DWP Kemenag Kab. Pohuwato" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btnSimpanSettingInfo" onclick="simpanPengaturanInfo()">
+              Simpan Identitas &amp; Rekening
+            </button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nama Anggota &amp; Suami</th>
-                  <th>Unit Kerja</th>
-                  <th>Iuran</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="tabelAdminAnggota">
-                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Memuat data...</td></tr>
-              </tbody>
-            </table>
+
+          <div class="card">
+            <div class="card-title">Daftar Unit Kerja / Satker</div>
+            <div class="search-row">
+              <input type="text" id="inputUnitBaru" placeholder="Tambah nama KUA / Madrasah / Seksi baru..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('unit_kerja')" />
+              <button class="btn btn-primary btn-sm" onclick="tambahOpsiSetting('unit_kerja')">Tambah</button>
+            </div>
+            <div class="chip-list" id="listUnitChips"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Kategori Pengeluaran Kas</div>
+            <div class="search-row">
+              <input type="text" id="inputKategoriBaru" placeholder="Tambah kategori pengeluaran baru..." onkeydown="if(event.key==='Enter') tambahOpsiSetting('kategori_keluar')" />
+              <button class="btn btn-primary btn-sm" onclick="tambahOpsiSetting('kategori_keluar')">Tambah</button>
+            </div>
+            <div class="chip-list" id="listKategoriChips"></div>
           </div>
         </div>
       </div>
@@ -712,13 +892,10 @@
     ];
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (!GAS_URL || GAS_URL.includes('PASTE_URL_WEB_APP')) {
-        document.getElementById('configWarning').classList.remove('hidden');
-      }
-
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('keluarTanggal').value = today;
       document.getElementById('genPeriode').value = today.substring(0, 7);
+      document.getElementById('satuanPeriode').value = today.substring(0, 7);
 
       muatDashboard(false);
 
@@ -749,7 +926,6 @@
     // 1. MUAT DATA DASHBOARD & PENGATURAN
     // ========================================================
     async function muatDashboard(showNotif) {
-      if (GAS_URL.includes('PASTE_URL_WEB_APP')) return;
       try {
         const res = await fetch(`${GAS_URL}?action=dashboard`);
         const data = await res.json();
@@ -760,10 +936,15 @@
         if (data.info) {
           if (data.info.Nama_Organisasi) {
             document.getElementById('orgName').textContent = data.info.Nama_Organisasi;
+            document.getElementById('setNamaOrg').value = data.info.Nama_Organisasi;
           }
           document.getElementById('bankNama').textContent = data.info.Nama_Bank || '-';
           document.getElementById('bankRek').textContent = data.info.Nomor_Rekening || '-';
           document.getElementById('bankAn').textContent = 'a.n. ' + (data.info.Atas_Nama_Rekening || '-');
+
+          document.getElementById('setNamaBank').value = data.info.Nama_Bank || '';
+          document.getElementById('setNoRek').value = data.info.Nomor_Rekening || '';
+          document.getElementById('setAtasNama').value = data.info.Atas_Nama_Rekening || '';
         }
 
         document.getElementById('kpiMasuk').textContent = formatRupiah(data.ringkasan.total_masuk);
@@ -771,7 +952,7 @@
         document.getElementById('kpiSaldo').textContent = formatRupiah(data.ringkasan.saldo_akhir);
 
         const tbody = document.getElementById('tabelRiwayatKeluar');
-        const listPublik = (data.riwayat_keluar || []).slice(0, 20);
+        const listPublik = (data.riwayat_keluar || []).slice(0, 25);
         if (listPublik.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data pengeluaran kas.</td></tr>';
         } else {
@@ -788,19 +969,41 @@
 
         renderTabelAdminKasKeluar();
 
-        const selKat = document.getElementById('keluarKategori');
-        selKat.innerHTML = (data.kategori_keluar || []).map(k =>
+        const katList = data.kategori_keluar || [];
+        document.getElementById('keluarKategori').innerHTML = katList.map(k =>
           `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`
         ).join('');
 
-        const selUnit = document.getElementById('filterUnitAdmin');
-        selUnit.innerHTML = '<option value="ALL">Semua Unit Kerja</option>' +
-          (data.unit_kerja || []).map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+        const unitList = data.unit_kerja || [];
+        document.getElementById('filterUnitAdmin').innerHTML = '<option value="ALL">Semua Unit Kerja</option>' +
+          unitList.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+
+        document.getElementById('agtUnit').innerHTML = unitList.map(u =>
+          `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`
+        ).join('');
+
+        renderSettingChips(unitList, katList);
 
         if (showNotif) showToast('Data kas berhasil diperbarui.');
       } catch (err) {
         if (showNotif) showToast('Gagal memuat data: ' + err.message);
       }
+    }
+
+    function renderSettingChips(unitList, katList) {
+      document.getElementById('listUnitChips').innerHTML = unitList.map(u => `
+        <span class="chip-item">
+          ${escapeHtml(u)}
+          <button type="button" class="chip-del" title="Hapus" onclick="hapusOpsiSetting('unit_kerja', '${escapeHtml(u)}')">&times;</button>
+        </span>
+      `).join('');
+
+      document.getElementById('listKategoriChips').innerHTML = katList.map(k => `
+        <span class="chip-item">
+          ${escapeHtml(k)}
+          <button type="button" class="chip-del" title="Hapus" onclick="hapusOpsiSetting('kategori_keluar', '${escapeHtml(k)}')">&times;</button>
+        </span>
+      `).join('');
     }
 
     // ========================================================
@@ -967,7 +1170,7 @@
     }
 
     // ========================================================
-    // 3. PANEL BENDAHARA (ADMIN)
+    // 3. PANEL BENDAHARA (ADMIN - FULL FRONTEND)
     // ========================================================
     async function loginAdmin() {
       const pin = document.getElementById('pinInput').value.trim();
@@ -996,7 +1199,7 @@
     }
 
     function switchAdminSub(sub) {
-      ['verif', 'keluar', 'generate', 'anggota'].forEach(s => {
+      ['verif', 'anggota', 'keluar', 'generate', 'setting'].forEach(s => {
         document.getElementById('admin-sub-' + s).classList.toggle('hidden', s !== sub);
         const btn = document.getElementById('subBtn' + s.charAt(0).toUpperCase() + s.slice(1));
         btn.className = s === sub ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
@@ -1015,11 +1218,21 @@
         appState.adminAnggota = data.anggota || [];
         renderTabelAdmin();
         renderTabelAdminAnggota();
+        isiDropdownAnggotaSatuan();
         return true;
       } catch (err) {
         showToast('Gagal memuat data admin: ' + err.message);
         return false;
       }
+    }
+
+    function isiDropdownAnggotaSatuan() {
+      const sel = document.getElementById('satuanAnggota');
+      if (!sel) return;
+      sel.innerHTML = appState.adminAnggota
+        .filter(a => a.status === 'Aktif')
+        .map(a => `<option value="${escapeHtml(a.id_anggota)}">${escapeHtml(a.nama_anggota)} (${escapeHtml(a.unit_kerja)})</option>`)
+        .join('');
     }
 
     function renderTabelAdmin() {
@@ -1069,6 +1282,174 @@
       }).join('');
     }
 
+    // --- KELOLA ANGGOTA (TAMBAH, EDIT, HAPUS) ---
+    function autoNominalByGolongan() {
+      if (document.getElementById('editIdAnggota').value) return;
+      const gol = document.getElementById('agtGolongan').value;
+      const mapTarif = { 'I': 15000, 'II': 15000, 'III': 25000, 'IV': 35000, 'PPPK': 20000 };
+      document.getElementById('agtNominal').value = mapTarif[gol] || 25000;
+    }
+
+    function mulaiEditAnggota(idAnggota) {
+      const agt = appState.adminAnggota.find(a => a.id_anggota === idAnggota);
+      if (!agt) return;
+
+      document.getElementById('editIdAnggota').value = agt.id_anggota;
+      document.getElementById('formAnggotaTitle').textContent = 'Edit Data Anggota (' + agt.id_anggota + ')';
+      document.getElementById('btnBatalEditAnggota').classList.remove('hidden');
+      document.getElementById('btnSimpanAnggota').textContent = 'Simpan Perubahan Anggota';
+
+      document.getElementById('agtNama').value = agt.nama_anggota || '';
+      document.getElementById('agtSuami').value = agt.nama_suami || '';
+      document.getElementById('agtNip').value = agt.nip_suami || '';
+      document.getElementById('agtWa').value = agt.no_wa || '';
+      document.getElementById('agtUnit').value = agt.unit_kerja || '';
+      document.getElementById('agtGolongan').value = agt.golongan || 'III';
+      document.getElementById('agtNominal').value = agt.nominal_iuran || 0;
+      document.getElementById('agtStatus').value = agt.status || 'Aktif';
+
+      document.getElementById('admin-sub-anggota').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFormAnggota() {
+      document.getElementById('editIdAnggota').value = '';
+      document.getElementById('formAnggotaTitle').textContent = 'Tambah Anggota DWP Baru';
+      document.getElementById('btnBatalEditAnggota').classList.add('hidden');
+      document.getElementById('btnSimpanAnggota').textContent = 'Simpan Data Anggota';
+
+      document.getElementById('agtNama').value = '';
+      document.getElementById('agtSuami').value = '';
+      document.getElementById('agtNip').value = '';
+      document.getElementById('agtWa').value = '';
+      document.getElementById('agtGolongan').value = 'III';
+      document.getElementById('agtNominal').value = '25000';
+      document.getElementById('agtStatus').value = 'Aktif';
+    }
+
+    async function simpanAnggota() {
+      const idEdit = document.getElementById('editIdAnggota').value.trim();
+      const nama_anggota = document.getElementById('agtNama').value.trim();
+      const nama_suami = document.getElementById('agtSuami').value.trim();
+      const nip_suami = document.getElementById('agtNip').value.trim();
+      const no_wa = document.getElementById('agtWa').value.trim();
+      const unit_kerja = document.getElementById('agtUnit').value;
+      const golongan = document.getElementById('agtGolongan').value;
+      const nominal_iuran = Number(document.getElementById('agtNominal').value || 0);
+      const status = document.getElementById('agtStatus').value;
+
+      if (!nama_anggota || !nama_suami || !unit_kerja) {
+        showToast('Nama Anggota, Nama Suami, dan Unit Kerja wajib diisi.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanAnggota');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: idEdit ? 'edit_anggota' : 'tambah_anggota',
+            pin: appState.adminPin,
+            id_anggota: idEdit,
+            nama_anggota,
+            nama_suami,
+            nip_suami,
+            unit_kerja,
+            golongan,
+            nominal_iuran,
+            no_wa,
+            status
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        resetFormAnggota();
+        await muatDataAdmin();
+      } catch (err) {
+        showToast('Gagal menyimpan anggota: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = document.getElementById('editIdAnggota').value ? 'Simpan Perubahan Anggota' : 'Simpan Data Anggota';
+      }
+    }
+
+    function renderTabelAdminAnggota() {
+      const tbody = document.getElementById('tabelAdminAnggota');
+      const countEl = document.getElementById('jumlahAnggotaCount');
+      if (!tbody) return;
+
+      const keyword = (document.getElementById('cariAnggotaAdmin')?.value || '').toLowerCase().trim();
+      const list = appState.adminAnggota.filter(a => {
+        if (!keyword) return true;
+        return (
+          String(a.id_anggota).toLowerCase().includes(keyword) ||
+          String(a.nama_anggota).toLowerCase().includes(keyword) ||
+          String(a.nama_suami).toLowerCase().includes(keyword) ||
+          String(a.nip_suami).toLowerCase().includes(keyword) ||
+          String(a.unit_kerja).toLowerCase().includes(keyword)
+        );
+      });
+
+      if (countEl) countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Belum ada data anggota.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => `
+        <tr>
+          <td style="white-space:nowrap;"><strong>${escapeHtml(a.id_anggota)}</strong></td>
+          <td>
+            <strong>${escapeHtml(a.nama_anggota)}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(a.nama_suami)} (Gol. ${escapeHtml(a.golongan || '-')})</div>
+          </td>
+          <td style="font-size:12px;">
+            <div>${escapeHtml(a.nip_suami || '-')}</div>
+            <div style="color:var(--text-muted);">${escapeHtml(a.no_wa || '-')}</div>
+          </td>
+          <td>${escapeHtml(a.unit_kerja)}</td>
+          <td style="white-space:nowrap;">${formatRupiah(a.nominal_iuran)}</td>
+          <td>
+            <span class="badge ${a.status === 'Aktif' ? 'badge-lunas' : 'badge-nonaktif'}">${escapeHtml(a.status)}</span>
+          </td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-info btn-sm" onclick="mulaiEditAnggota('${escapeHtml(a.id_anggota)}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="hapusAnggota('${escapeHtml(a.id_anggota)}', '${escapeHtml(a.nama_anggota)}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function hapusAnggota(idAnggota, namaAnggota) {
+      if (!confirm(`Hapus permanen anggota ${namaAnggota} (${idAnggota})?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'hapus_anggota',
+            pin: appState.adminPin,
+            id_anggota: idAnggota
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+      } catch (err) {
+        showToast('Gagal menghapus anggota: ' + err.message);
+      }
+    }
+
+    // --- KELOLA KAS KELUAR ---
     function renderTabelAdminKasKeluar() {
       const tbody = document.getElementById('tabelAdminKasKeluar');
       if (!tbody) return;
@@ -1089,31 +1470,6 @@
           <td style="white-space:nowrap; font-weight:600;">${formatRupiah(item.nominal)}</td>
           <td>
             <button class="btn btn-danger btn-sm" onclick="hapusKasKeluar('${escapeHtml(item.id)}')">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderTabelAdminAnggota() {
-      const tbody = document.getElementById('tabelAdminAnggota');
-      if (!tbody) return;
-
-      if (appState.adminAnggota.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data anggota.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = appState.adminAnggota.map(a => `
-        <tr>
-          <td style="white-space:nowrap;"><strong>${escapeHtml(a.id_anggota)}</strong></td>
-          <td>
-            <strong>${escapeHtml(a.nama_anggota)}</strong>
-            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(a.nama_suami)}</div>
-          </td>
-          <td>${escapeHtml(a.unit_kerja)}</td>
-          <td style="white-space:nowrap;">${formatRupiah(a.nominal_iuran)}</td>
-          <td>
-            <button class="btn btn-danger btn-sm" onclick="hapusAnggota('${escapeHtml(a.id_anggota)}', '${escapeHtml(a.nama_anggota)}')">Hapus</button>
           </td>
         </tr>
       `).join('');
@@ -1239,28 +1595,7 @@
       }
     }
 
-    async function hapusAnggota(idAnggota, namaAnggota) {
-      if (!confirm(`Hapus anggota ${namaAnggota} (${idAnggota}) dari Master Anggota?`)) return;
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'hapus_anggota',
-            pin: appState.adminPin,
-            id_anggota: idAnggota
-          })
-        });
-        const data = await res.json();
-        if (data.status !== 'success') throw new Error(data.message);
-
-        showToast(data.message);
-        await muatDataAdmin();
-      } catch (err) {
-        showToast('Gagal menghapus anggota: ' + err.message);
-      }
-    }
-
+    // --- GENERATE TAGIHAN MASSAL & SATUAN ---
     async function generateTagihanManual() {
       const periode = document.getElementById('genPeriode').value;
       if (!periode) {
@@ -1290,7 +1625,125 @@
         showToast('Gagal membuat tagihan: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Buat Tagihan Periode Ini';
+        btn.textContent = 'Buat Tagihan Massal Periode Ini';
+      }
+    }
+
+    async function buatTagihanSatuan() {
+      const id_anggota = document.getElementById('satuanAnggota').value;
+      const periode = document.getElementById('satuanPeriode').value;
+      if (!id_anggota || !periode) {
+        showToast('Pilih anggota dan periode terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenSatuan');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'buat_tagihan_satuan',
+            pin: appState.adminPin,
+            id_anggota: id_anggota,
+            periode: periode
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDataAdmin();
+      } catch (err) {
+        showToast('Gagal membuat tagihan satuan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buat Tagihan Anggota Ini';
+      }
+    }
+
+    // --- PENGATURAN ORGANISASI, REKENING, UNIT KERJA & KATEGORI ---
+    async function simpanPengaturanInfo() {
+      const btn = document.getElementById('btnSimpanSettingInfo');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'simpan_pengaturan_info',
+            pin: appState.adminPin,
+            Nama_Organisasi: document.getElementById('setNamaOrg').value.trim(),
+            Nama_Bank: document.getElementById('setNamaBank').value.trim(),
+            Nomor_Rekening: document.getElementById('setNoRek').value.trim(),
+            Atas_Nama_Rekening: document.getElementById('setAtasNama').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menyimpan pengaturan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Identitas & Rekening';
+      }
+    }
+
+    async function tambahOpsiSetting(tipe) {
+      const inputEl = document.getElementById(tipe === 'unit_kerja' ? 'inputUnitBaru' : 'inputKategoriBaru');
+      const nilai = inputEl.value.trim();
+      if (!nilai) {
+        showToast('Isi nama item terlebih dahulu.');
+        return;
+      }
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'tambah_opsi_pengaturan',
+            pin: appState.adminPin,
+            tipe: tipe,
+            nilai: nilai
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        inputEl.value = '';
+        showToast(data.message);
+        await muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menambah item: ' + err.message);
+      }
+    }
+
+    async function hapusOpsiSetting(tipe, nilai) {
+      if (!confirm(`Hapus "${nilai}" dari daftar pengaturan?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'hapus_opsi_pengaturan',
+            pin: appState.adminPin,
+            tipe: tipe,
+            nilai: nilai
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message);
+
+        showToast(data.message);
+        await muatDashboard(false);
+      } catch (err) {
+        showToast('Gagal menghapus item: ' + err.message);
       }
     }
 
