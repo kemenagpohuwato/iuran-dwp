@@ -836,7 +836,7 @@
 <body>
 
   <div id="offlineBanner" class="offline-banner hidden">
-    Mode Offline — Menampilkan data terakhir yang tersimpan di HP
+    Koneksi terputus — Menampilkan data terakhir yang tersimpan di perangkat
   </div>
 
   <header class="header">
@@ -1376,18 +1376,20 @@
       document.getElementById('pwaInstallBanner').classList.add('hidden');
     }
 
-    function updateOnlineStatus() {
+    function setOfflineBanner(isOffline) {
       const banner = document.getElementById('offlineBanner');
       if (banner) {
-        banner.classList.toggle('hidden', navigator.onLine);
+        banner.classList.toggle('hidden', !isOffline);
       }
     }
 
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
+    window.addEventListener('online', () => {
+      setOfflineBanner(false);
+      muatDashboard(false);
+    });
+    window.addEventListener('offline', () => setOfflineBanner(true));
 
     document.addEventListener('DOMContentLoaded', () => {
-      updateOnlineStatus();
 
       // Deteksi Safari iOS yang belum mode standalone untuk tampilkan panduan pasang
       const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
@@ -1456,9 +1458,13 @@
           localStorage.setItem('dwp_dashboard_cache', JSON.stringify(data));
         } catch (e) {}
 
+        setOfflineBanner(false);
         terapkanDataDashboard(data);
         if (showNotif) showToast('Data kas berhasil diperbarui.');
       } catch (err) {
+        if (!navigator.onLine || err.name === 'TypeError') {
+          setOfflineBanner(true);
+        }
         if (showNotif) showToast('Gagal memuat data: ' + err.message);
       }
     }
