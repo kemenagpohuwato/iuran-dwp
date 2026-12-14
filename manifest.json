@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Sistem Iuran & Kas - DWP Kemenag Kab. Pohuwato",
+  "short_name": "Kas DWP Pohuwato",
+  "description": "Aplikasi Cek Tagihan Iuran Bulanan dan Transparansi Kas Dharma Wanita Persatuan Kemenag Kabupaten Pohuwato",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#1b5e20",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
