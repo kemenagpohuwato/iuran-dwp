@@ -831,6 +831,438 @@
         white-space: nowrap;
       }
     }
+
+    /* ========================================================
+       MENU LAPORAN & CETAK (PRINT / PDF)
+       ======================================================== */
+    .laporan-type-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .laporan-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .laporan-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .laporan-kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .laporan-kpi-card.green {
+      background: var(--primary-soft);
+      border-color: #bbf7d0;
+    }
+
+    .laporan-kpi-card.amber {
+      background: var(--accent-soft);
+      border-color: #fde68a;
+    }
+
+    .laporan-kpi-card.red {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .laporan-kpi-card.blue {
+      background: var(--info-soft);
+      border-color: #bfdbfe;
+    }
+
+    .laporan-kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .laporan-kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .laporan-kpi-card.green .laporan-kpi-val { color: var(--primary); }
+    .laporan-kpi-card.amber .laporan-kpi-val { color: #92400e; }
+    .laporan-kpi-card.red .laporan-kpi-val { color: #991b1b; }
+    .laporan-kpi-card.blue .laporan-kpi-val { color: #1e40af; }
+
+    .laporan-kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .laporan-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .laporan-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 8px;
+    }
+
+    .progress-stack {
+      display: flex;
+      height: 16px;
+      width: 100%;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .progress-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-lunas { background: #16a34a; }
+    .seg-verif { background: #d97706; }
+    .seg-belum { background: #dc2626; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 190px) 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .bar-fill.amber { background: #d97706; }
+    .bar-fill.red { background: #dc2626; }
+    .bar-fill.green { background: #16a34a; }
+
+    .mini-progress-wrap {
+      min-width: 92px;
+    }
+
+    .mini-progress-track {
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .laporan-table tfoot td,
+    .laporan-table tr.row-total td {
+      background: #f0fdf4;
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .laporan-print-only {
+      display: none;
+    }
+
+    .kop-surat {
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px double #1b5e20;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kop-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .kop-text {
+      flex: 1;
+      text-align: center;
+    }
+
+    .kop-text .kop-top {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #1b5e20;
+      text-transform: uppercase;
+    }
+
+    .kop-text .kop-org {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin: 2px 0;
+    }
+
+    .kop-text .kop-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .kop-text .kop-meta {
+      font-size: 11.5px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .ttd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      font-size: 12.5px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .ttd-space {
+      height: 62px;
+    }
+
+    .gol-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gol-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .gol-pill strong {
+      color: var(--primary);
+    }
+
+    @media (max-width: 680px) {
+      .laporan-type-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+
+      .laporan-type-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .laporan-type-tabs .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .laporan-actions .btn {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .laporan-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .laporan-kpi-val {
+        font-size: 15px;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .bar-row .bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        font-size: 11px !important;
+      }
+
+      .offline-banner,
+      .header,
+      .pwa-banner,
+      .nav-tabs,
+      .bottom-nav,
+      .admin-topbar,
+      .admin-subnav,
+      .floating-pay-pill,
+      .toast,
+      .no-print,
+      #tab-anggota,
+      #tab-kas,
+      #adminLoginCard,
+      #admin-sub-verif,
+      #admin-sub-anggota,
+      #admin-sub-keluar,
+      #admin-sub-generate,
+      #admin-sub-setting {
+        display: none !important;
+      }
+
+      #tab-admin,
+      #adminPanelWrap,
+      #admin-sub-laporan,
+      #laporanPrintableArea {
+        display: block !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #laporanPrintableArea.card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      .laporan-print-only.kop-surat {
+        display: flex !important;
+      }
+
+      .laporan-print-only.ttd-wrap {
+        display: block !important;
+      }
+
+      .laporan-kpi-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+      }
+
+      .laporan-kpi-val {
+        font-size: 13.5px !important;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+      }
+
+      /* Kembalikan tabel ke format tabular normal meski dicetak dari layar kecil */
+      .laporan-table,
+      .laporan-table thead,
+      .laporan-table tbody,
+      .laporan-table tfoot {
+        display: table !important;
+        width: 100% !important;
+      }
+      .laporan-table thead { display: table-header-group !important; }
+      .laporan-table tbody { display: table-row-group !important; }
+      .laporan-table tfoot { display: table-footer-group !important; }
+      .laporan-table tr {
+        display: table-row !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+      }
+      .laporan-table th,
+      .laporan-table td {
+        display: table-cell !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 7px !important;
+        font-size: 10.5px !important;
+        text-align: left !important;
+        vertical-align: top !important;
+      }
+      .laporan-table td::before {
+        content: none !important;
+        display: none !important;
+      }
+      .laporan-table th {
+        background: #f1f5f9 !important;
+        color: #111827 !important;
+      }
+      .badge {
+        border: 1px solid #cbd5e1 !important;
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1007,6 +1439,7 @@
           <button class="btn btn-outline btn-sm" id="subBtnAnggota" onclick="switchAdminSub('anggota')">Data Anggota</button>
           <button class="btn btn-outline btn-sm" id="subBtnKeluar" onclick="switchAdminSub('keluar')">Kas Keluar</button>
           <button class="btn btn-outline btn-sm" id="subBtnGenerate" onclick="switchAdminSub('generate')">Tagihan Bulanan</button>
+          <button class="btn btn-outline btn-sm" id="subBtnLaporan" onclick="switchAdminSub('laporan')">Laporan</button>
           <button class="btn btn-outline btn-sm" id="subBtnSetting" onclick="switchAdminSub('setting')">Pengaturan</button>
         </div>
 
@@ -1231,7 +1664,90 @@
           </div>
         </div>
 
-        <!-- SUB 5: PENGATURAN ORGANISASI, REKENING, UNIT KERJA & KATEGORI -->
+        <!-- SUB 5: LAPORAN KEUANGAN, IURAN, UNIT KERJA & ANGGOTA -->
+        <div id="admin-sub-laporan" class="hidden">
+          <div class="card no-print">
+            <div class="card-title">
+              <span>Pusat Laporan DWP</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnRefreshLaporan" onclick="segarkanDataLaporan()">Segarkan Data</button>
+            </div>
+
+            <div class="laporan-type-tabs" role="tablist" aria-label="Jenis Laporan">
+              <button type="button" class="btn btn-primary btn-sm" id="lapTabRingkasan" onclick="switchLaporanJenis('ringkasan')">Ringkasan &amp; Kas</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lapTabIuran" onclick="switchLaporanJenis('iuran')">Iuran &amp; Tunggakan</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lapTabUnit" onclick="switchLaporanJenis('unit')">Rekap Unit Kerja</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lapTabKeluar" onclick="switchLaporanJenis('keluar')">Kas Keluar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lapTabAnggota" onclick="switchLaporanJenis('anggota')">Data Anggota</button>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <select id="lapFilterPeriode" onchange="renderLaporan()">
+                <option value="ALL">Semua Periode</option>
+              </select>
+              <select id="lapFilterUnit" onchange="renderLaporan()">
+                <option value="ALL">Semua Unit Kerja</option>
+              </select>
+              <select id="lapFilterStatus" onchange="renderLaporan()">
+                <option value="ALL">Semua Status</option>
+              </select>
+              <select id="lapFilterKategori" class="hidden" onchange="renderLaporan()">
+                <option value="ALL">Semua Kategori</option>
+              </select>
+              <select id="lapFilterGolongan" class="hidden" onchange="renderLaporan()">
+                <option value="ALL">Semua Golongan</option>
+              </select>
+            </div>
+
+            <div class="laporan-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="cetakLaporan()">Cetak / Simpan PDF</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="eksporLaporanCsv()">Ekspor CSV (Excel)</button>
+              <button type="button" class="btn btn-info btn-sm" onclick="salinRingkasanLaporanWa()">Salin Ringkasan WA</button>
+            </div>
+          </div>
+
+          <div id="laporanPrintableArea" class="card">
+            <!-- Kop Resmi (tampil khusus saat cetak / PDF) -->
+            <div class="laporan-print-only kop-surat">
+              <img src="icon-192.png" alt="Logo DWP" class="kop-logo" />
+              <div class="kop-text">
+                <div class="kop-top">Dharma Wanita Persatuan</div>
+                <div class="kop-org" id="lapKopOrg">DWP Kemenag Kabupaten Pohuwato</div>
+                <div class="kop-title" id="lapKopTitle">LAPORAN KEUANGAN</div>
+                <div class="kop-meta" id="lapKopMeta">Periode: Semua Periode</div>
+              </div>
+              <div style="width: 68px; flex-shrink: 0;"></div>
+            </div>
+
+            <div class="card-title no-print" style="margin-bottom: 10px;">
+              <span id="lapViewHeading">Ringkasan &amp; Arus Kas</span>
+              <span id="lapViewMeta" style="font-size: 12px; font-weight: 500; color: var(--text-muted);">Semua Periode</span>
+            </div>
+
+            <div id="laporanContentBox">
+              <p style="text-align:center; color:var(--text-muted); font-size:13px;">Memuat data laporan...</p>
+            </div>
+
+            <!-- Blok Tanda Tangan (tampil khusus saat cetak / PDF) -->
+            <div class="laporan-print-only ttd-wrap">
+              <div class="ttd-grid">
+                <div>
+                  <div>Mengetahui,</div>
+                  <div><strong>Ketua DWP</strong></div>
+                  <div class="ttd-space"></div>
+                  <div>( ........................................ )</div>
+                </div>
+                <div>
+                  <div id="lapTtdTanggal">Pohuwato, -</div>
+                  <div><strong>Bendahara DWP</strong></div>
+                  <div class="ttd-space"></div>
+                  <div>( ........................................ )</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB 6: PENGATURAN ORGANISASI, REKENING, UNIT KERJA & KATEGORI -->
         <div id="admin-sub-setting" class="hidden">
           <div class="card">
             <div class="card-title">Identitas Organisasi &amp; Rekening Bank DWP</div>
@@ -1330,6 +1846,14 @@
       adminPin: sessionStorage.getItem('dwp_admin_pin') || '',
       adminTagihan: [],
       adminAnggota: [],
+      adminSub: 'verif',
+      laporanJenis: 'ringkasan',
+      laporanExport: {
+        filename: 'Laporan_DWP.csv',
+        headers: [],
+        rows: [],
+        waText: ''
+      },
       deferredPrompt: null
     };
 
@@ -1522,6 +2046,10 @@
       ).join('');
 
       renderSettingChips(unitList, katList);
+      if (appState.adminSub === 'laporan') {
+        sinkronFilterLaporan();
+        renderLaporan();
+      }
     }
 
     function renderSettingChips(unitList, katList) {
@@ -1761,11 +2289,16 @@
     }
 
     function switchAdminSub(sub) {
-      ['verif', 'anggota', 'keluar', 'generate', 'setting'].forEach(s => {
+      appState.adminSub = sub;
+      ['verif', 'anggota', 'keluar', 'generate', 'laporan', 'setting'].forEach(s => {
         document.getElementById('admin-sub-' + s).classList.toggle('hidden', s !== sub);
         const btn = document.getElementById('subBtn' + s.charAt(0).toUpperCase() + s.slice(1));
-        btn.className = s === sub ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        if (btn) btn.className = s === sub ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
       });
+      if (sub === 'laporan') {
+        sinkronFilterLaporan();
+        renderLaporan();
+      }
     }
 
     async function muatDataAdmin() {
@@ -1781,6 +2314,10 @@
         renderTabelAdmin();
         renderTabelAdminAnggota();
         isiDropdownAnggotaSatuan();
+        if (appState.adminSub === 'laporan') {
+          sinkronFilterLaporan();
+          renderLaporan();
+        }
         return true;
       } catch (err) {
         showToast('Gagal memuat data admin: ' + err.message);
@@ -2365,6 +2902,1020 @@
         await muatDashboard(false);
       } catch (err) {
         showToast('Gagal menghapus item: ' + err.message);
+      }
+    }
+
+
+    // ========================================================
+    // 3B. MODUL LAPORAN (RINGKASAN, IURAN, UNIT, KELUAR, ANGGOTA)
+    // ========================================================
+    function normPeriode(val) {
+      const s = String(val || '').trim();
+      const m = s.match(/^(\d{4})[-/](\d{1,2})/);
+      if (m) return `${m[1]}-${m[2].padStart(2, '0')}`;
+      return '';
+    }
+
+    function extractPeriodeFromTanggal(tgl) {
+      const s = String(tgl || '').trim();
+      if (!s) return '';
+      // YYYY-MM-DD atau ISO timestamp
+      let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m) return `${m[1]}-${m[2].padStart(2, '0')}`;
+      // DD/MM/YYYY atau DD-MM-YYYY
+      m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}`;
+      // Fallback Date parse
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+      return '';
+    }
+
+    function formatTanggalIndo(dateObj) {
+      const d = dateObj || new Date();
+      return `${d.getDate()} ${NAMA_BULAN[d.getMonth() + 1]} ${d.getFullYear()}`;
+    }
+
+    function normGolonganKey(val) {
+      const v = String(val || '').trim();
+      const mapLegacy = { 'I': 'Gol. I', 'II': 'Gol. II', 'III': 'Gol. III', 'IV': 'Gol. IV' };
+      return mapLegacy[v] || v || 'Lainnya';
+    }
+
+    function getDaftarPeriodeLaporan() {
+      const set = new Set();
+      set.add(new Date().toISOString().substring(0, 7));
+      (appState.adminTagihan || []).forEach(t => {
+        const p = normPeriode(t.periode);
+        if (p) set.add(p);
+      });
+      ((appState.dashboard && appState.dashboard.riwayat_keluar) || []).forEach(k => {
+        const p = extractPeriodeFromTanggal(k.tanggal);
+        if (p) set.add(p);
+      });
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
+
+    function getDaftarUnitLaporan() {
+      const set = new Set();
+      ((appState.dashboard && appState.dashboard.unit_kerja) || []).forEach(u => { if (u) set.add(String(u).trim()); });
+      (appState.adminAnggota || []).forEach(a => { if (a.unit_kerja) set.add(String(a.unit_kerja).trim()); });
+      (appState.adminTagihan || []).forEach(t => { if (t.unit_kerja) set.add(String(t.unit_kerja).trim()); });
+      return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
+    }
+
+    function getDaftarKategoriLaporan() {
+      const set = new Set();
+      ((appState.dashboard && appState.dashboard.kategori_keluar) || []).forEach(k => { if (k) set.add(String(k).trim()); });
+      ((appState.dashboard && appState.dashboard.riwayat_keluar) || []).forEach(k => { if (k.kategori) set.add(String(k.kategori).trim()); });
+      return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
+    }
+
+    function setSelectOptionsPreservingValue(selectEl, optionsHtml, fallbackValue) {
+      if (!selectEl) return;
+      const prev = selectEl.value;
+      selectEl.innerHTML = optionsHtml;
+      const exists = Array.from(selectEl.options).some(o => o.value === prev);
+      selectEl.value = exists ? prev : fallbackValue;
+    }
+
+    function sinkronFilterLaporan() {
+      const selPeriode = document.getElementById('lapFilterPeriode');
+      const selUnit = document.getElementById('lapFilterUnit');
+      const selStatus = document.getElementById('lapFilterStatus');
+      const selKat = document.getElementById('lapFilterKategori');
+      const selGol = document.getElementById('lapFilterGolongan');
+      if (!selPeriode) return;
+
+      const periodes = getDaftarPeriodeLaporan();
+      setSelectOptionsPreservingValue(
+        selPeriode,
+        '<option value="ALL">Semua Periode</option>' +
+          periodes.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(formatPeriodeIndo(p))}</option>`).join(''),
+        'ALL'
+      );
+
+      const units = getDaftarUnitLaporan();
+      setSelectOptionsPreservingValue(
+        selUnit,
+        '<option value="ALL">Semua Unit Kerja</option>' +
+          units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join(''),
+        'ALL'
+      );
+
+      const kats = getDaftarKategoriLaporan();
+      setSelectOptionsPreservingValue(
+        selKat,
+        '<option value="ALL">Semua Kategori</option>' +
+          kats.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join(''),
+        'ALL'
+      );
+
+      const gols = ['Gol. I', 'Gol. II', 'Gol. III', 'Gol. IV', 'PPPK', 'Non-ASN'];
+      setSelectOptionsPreservingValue(
+        selGol,
+        '<option value="ALL">Semua Golongan</option>' +
+          gols.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join(''),
+        'ALL'
+      );
+
+      const jenis = appState.laporanJenis;
+      selPeriode.classList.toggle('hidden', jenis === 'anggota');
+      selUnit.classList.toggle('hidden', jenis === 'ringkasan' || jenis === 'keluar');
+      selKat.classList.toggle('hidden', jenis !== 'keluar');
+      selGol.classList.toggle('hidden', jenis !== 'anggota');
+
+      if (jenis === 'iuran') {
+        selStatus.classList.remove('hidden');
+        setSelectOptionsPreservingValue(
+          selStatus,
+          '<option value="ALL">Semua Status Bayar</option>' +
+          '<option value="Lunas">Lunas</option>' +
+          '<option value="Menunggu Verifikasi">Menunggu Verifikasi</option>' +
+          '<option value="Belum Lunas">Belum Lunas</option>',
+          'ALL'
+        );
+      } else if (jenis === 'anggota') {
+        selStatus.classList.remove('hidden');
+        setSelectOptionsPreservingValue(
+          selStatus,
+          '<option value="Aktif">Status: Aktif</option>' +
+          '<option value="Nonaktif">Status: Nonaktif</option>' +
+          '<option value="ALL">Semua Status</option>',
+          'Aktif'
+        );
+      } else {
+        selStatus.classList.add('hidden');
+      }
+    }
+
+    function switchLaporanJenis(jenis) {
+      appState.laporanJenis = jenis;
+      const mapBtn = {
+        ringkasan: 'lapTabRingkasan',
+        iuran: 'lapTabIuran',
+        unit: 'lapTabUnit',
+        keluar: 'lapTabKeluar',
+        anggota: 'lapTabAnggota'
+      };
+      Object.keys(mapBtn).forEach(k => {
+        const el = document.getElementById(mapBtn[k]);
+        if (el) el.className = k === jenis ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+      });
+      sinkronFilterLaporan();
+      renderLaporan();
+    }
+
+    async function segarkanDataLaporan() {
+      const btn = document.getElementById('btnRefreshLaporan');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memuat...';
+      }
+      try {
+        await Promise.all([muatDashboard(false), muatDataAdmin()]);
+        sinkronFilterLaporan();
+        renderLaporan();
+        showToast('Data laporan berhasil diperbarui.');
+      } catch (err) {
+        showToast('Gagal memperbarui laporan: ' + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Segarkan Data';
+        }
+      }
+    }
+
+    function renderBarKategori(entries, totalNominal, barClass) {
+      if (!entries.length) {
+        return '<p style="font-size:12.5px; color:var(--text-muted);">Belum ada transaksi pengeluaran pada filter ini.</p>';
+      }
+      return entries.map(([kat, info]) => {
+        const pct = totalNominal > 0 ? (info.nominal / totalNominal) * 100 : 0;
+        return `
+          <div class="bar-row">
+            <div>
+              <strong>${escapeHtml(kat)}</strong>
+              <span style="color:var(--text-muted); font-size:11.5px;"> (${info.count}x)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill ${barClass || ''}" style="width:${pct.toFixed(1)}%;"></div></div>
+            <div style="text-align:right; white-space:nowrap;">
+              <strong>${formatRupiah(info.nominal)}</strong>
+              <span style="color:var(--text-muted); font-size:11.5px;"> (${pct.toFixed(1)}%)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLaporan() {
+      const box = document.getElementById('laporanContentBox');
+      if (!box) return;
+
+      const jenis = appState.laporanJenis;
+      const fPeriode = document.getElementById('lapFilterPeriode').value || 'ALL';
+      const fUnit = document.getElementById('lapFilterUnit').value || 'ALL';
+      const fStatus = document.getElementById('lapFilterStatus').value || 'ALL';
+      const fKat = document.getElementById('lapFilterKategori').value || 'ALL';
+      const fGol = document.getElementById('lapFilterGolongan').value || 'ALL';
+
+      const orgName = (appState.dashboard && appState.dashboard.info && appState.dashboard.info.Nama_Organisasi)
+        || document.getElementById('orgName').textContent
+        || 'DWP Kemenag Kabupaten Pohuwato';
+      const tglCetak = formatTanggalIndo(new Date());
+      const labelPeriode = fPeriode === 'ALL' ? 'Semua Periode' : formatPeriodeIndo(fPeriode);
+
+      document.getElementById('lapKopOrg').textContent = orgName;
+      document.getElementById('lapTtdTanggal').textContent = `Pohuwato, ${tglCetak}`;
+
+      const allTagihan = appState.adminTagihan || [];
+      const allAnggota = appState.adminAnggota || [];
+      const allKeluar = (appState.dashboard && appState.dashboard.riwayat_keluar) ? appState.dashboard.riwayat_keluar : [];
+      const ringkasan = (appState.dashboard && appState.dashboard.ringkasan)
+        ? appState.dashboard.ringkasan
+        : { total_masuk: 0, total_keluar: 0, saldo_akhir: 0 };
+
+      const tagihanByPeriode = fPeriode === 'ALL'
+        ? allTagihan
+        : allTagihan.filter(t => normPeriode(t.periode) === fPeriode);
+      const keluarByPeriode = fPeriode === 'ALL'
+        ? allKeluar
+        : allKeluar.filter(k => extractPeriodeFromTanggal(k.tanggal) === fPeriode);
+
+      const safeFilePeriod = fPeriode === 'ALL' ? 'Semua_Periode' : fPeriode;
+      let heading = '';
+      let kopTitle = '';
+      let metaText = '';
+      let htmlOut = '';
+
+      if (jenis === 'ringkasan') {
+        heading = 'Ringkasan & Arus Kas';
+        kopTitle = 'LAPORAN RINGKASAN & ARUS KAS';
+        metaText = `Periode: ${labelPeriode} • Dicetak: ${tglCetak}`;
+
+        const tagihanLunas = tagihanByPeriode.filter(t => t.status_bayar === 'Lunas');
+        const tagihanVerif = tagihanByPeriode.filter(t => t.status_bayar === 'Menunggu Verifikasi');
+        const tagihanBelum = tagihanByPeriode.filter(t => t.status_bayar === 'Belum Lunas');
+
+        const nomTotalTagihan = tagihanByPeriode.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomLunas = tagihanLunas.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomVerif = tagihanVerif.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomBelum = tagihanBelum.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomKeluarPeriode = keluarByPeriode.reduce((s, k) => s + Number(k.nominal || 0), 0);
+        const selisihPeriode = nomLunas - nomKeluarPeriode;
+
+        const pctLunas = nomTotalTagihan > 0 ? (nomLunas / nomTotalTagihan) * 100 : 0;
+        const pctVerif = nomTotalTagihan > 0 ? (nomVerif / nomTotalTagihan) * 100 : 0;
+        const pctBelum = nomTotalTagihan > 0 ? (nomBelum / nomTotalTagihan) * 100 : 0;
+
+        const mapKat = {};
+        keluarByPeriode.forEach(k => {
+          const cat = k.kategori || 'Lainnya';
+          if (!mapKat[cat]) mapKat[cat] = { count: 0, nominal: 0 };
+          mapKat[cat].count += 1;
+          mapKat[cat].nominal += Number(k.nominal || 0);
+        });
+        const sortedKat = Object.entries(mapKat).sort((a, b) => b[1].nominal - a[1].nominal);
+
+        if (fPeriode === 'ALL') {
+          htmlOut += `
+            <div class="laporan-kpi-grid">
+              <div class="laporan-kpi-card green">
+                <div class="laporan-kpi-label">Total Kas Masuk</div>
+                <div class="laporan-kpi-val">${formatRupiah(ringkasan.total_masuk)}</div>
+                <div class="laporan-kpi-sub">Kumulatif kas masuk</div>
+              </div>
+              <div class="laporan-kpi-card red">
+                <div class="laporan-kpi-label">Total Kas Keluar</div>
+                <div class="laporan-kpi-val">${formatRupiah(ringkasan.total_keluar)}</div>
+                <div class="laporan-kpi-sub">${allKeluar.length} transaksi tercatat</div>
+              </div>
+              <div class="laporan-kpi-card blue">
+                <div class="laporan-kpi-label">Saldo Akhir Kas</div>
+                <div class="laporan-kpi-val">${formatRupiah(ringkasan.saldo_akhir)}</div>
+                <div class="laporan-kpi-sub">Posisi kas saat ini</div>
+              </div>
+              <div class="laporan-kpi-card amber">
+                <div class="laporan-kpi-label">Capaian Pelunasan</div>
+                <div class="laporan-kpi-val">${pctLunas.toFixed(1)}%</div>
+                <div class="laporan-kpi-sub">${tagihanLunas.length} dari ${tagihanByPeriode.length} tagihan lunas</div>
+              </div>
+            </div>
+          `;
+        } else {
+          htmlOut += `
+            <div class="laporan-kpi-grid">
+              <div class="laporan-kpi-card green">
+                <div class="laporan-kpi-label">Iuran Lunas (${escapeHtml(labelPeriode)})</div>
+                <div class="laporan-kpi-val">${formatRupiah(nomLunas)}</div>
+                <div class="laporan-kpi-sub">${tagihanLunas.length} tagihan lunas (${pctLunas.toFixed(1)}%)</div>
+              </div>
+              <div class="laporan-kpi-card red">
+                <div class="laporan-kpi-label">Kas Keluar (${escapeHtml(labelPeriode)})</div>
+                <div class="laporan-kpi-val">${formatRupiah(nomKeluarPeriode)}</div>
+                <div class="laporan-kpi-sub">${keluarByPeriode.length} transaksi</div>
+              </div>
+              <div class="laporan-kpi-card ${selisihPeriode >= 0 ? 'blue' : 'red'}">
+                <div class="laporan-kpi-label">Arus Kas Bersih</div>
+                <div class="laporan-kpi-val">${formatRupiah(selisihPeriode)}</div>
+                <div class="laporan-kpi-sub">Iuran lunas dikurangi kas keluar</div>
+              </div>
+              <div class="laporan-kpi-card">
+                <div class="laporan-kpi-label">Saldo Akhir Kumulatif</div>
+                <div class="laporan-kpi-val" style="color:var(--primary);">${formatRupiah(ringkasan.saldo_akhir)}</div>
+                <div class="laporan-kpi-sub">Total saldo kas saat ini</div>
+              </div>
+            </div>
+            <div class="laporan-note">
+              Catatan: Angka <strong>Iuran Lunas</strong> dihitung dari tagihan periode <strong>${escapeHtml(labelPeriode)}</strong> yang berstatus Lunas, sedangkan <strong>Saldo Akhir Kumulatif</strong> mengikuti saldo keseluruhan kas di Google Sheets.
+            </div>
+          `;
+        }
+
+        htmlOut += `
+          <div class="laporan-section-title">Distribusi Status Tagihan Iuran (${escapeHtml(labelPeriode)})</div>
+          <div class="progress-stack" aria-label="Proporsi status tagihan">
+            <div class="progress-seg seg-lunas" style="width:${pctLunas.toFixed(1)}%;"></div>
+            <div class="progress-seg seg-verif" style="width:${pctVerif.toFixed(1)}%;"></div>
+            <div class="progress-seg seg-belum" style="width:${pctBelum.toFixed(1)}%;"></div>
+          </div>
+          <div class="legend-row" style="margin-bottom: 14px;">
+            <span class="legend-item"><span class="legend-dot seg-lunas"></span>Lunas: <strong>${tagihanLunas.length}</strong> (${formatRupiah(nomLunas)} • ${pctLunas.toFixed(1)}%)</span>
+            <span class="legend-item"><span class="legend-dot seg-verif"></span>Menunggu: <strong>${tagihanVerif.length}</strong> (${formatRupiah(nomVerif)} • ${pctVerif.toFixed(1)}%)</span>
+            <span class="legend-item"><span class="legend-dot seg-belum"></span>Belum Lunas: <strong>${tagihanBelum.length}</strong> (${formatRupiah(nomBelum)} • ${pctBelum.toFixed(1)}%)</span>
+          </div>
+
+          <div class="laporan-section-title">Rekap Pengeluaran per Kategori (${escapeHtml(labelPeriode)})</div>
+          <div style="margin-bottom: 16px;">${renderBarKategori(sortedKat, nomKeluarPeriode, '')}</div>
+
+          <div class="laporan-section-title">Rincian Pengeluaran Kas (${escapeHtml(labelPeriode)})</div>
+          <div class="table-wrap">
+            <table class="mobile-card-table laporan-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Tanggal</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th style="text-align:right;">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${keluarByPeriode.length === 0
+                  ? '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada pengeluaran pada periode ini.</td></tr>'
+                  : keluarByPeriode.map((k, idx) => `
+                    <tr>
+                      <td data-label="No">${idx + 1}</td>
+                      <td data-label="Tanggal" style="white-space:nowrap;">${escapeHtml(k.tanggal)}</td>
+                      <td data-label="Kategori"><strong>${escapeHtml(k.kategori)}</strong></td>
+                      <td data-label="Keterangan">${escapeHtml(k.keterangan)}</td>
+                      <td data-label="Nominal" style="text-align:right; white-space:nowrap; font-weight:600;">${formatRupiah(k.nominal)}</td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" style="text-align:right;">TOTAL PENGELUARAN</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(nomKeluarPeriode)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        const csvRows = [
+          ['RINGKASAN KAS', fPeriode === 'ALL' ? 'Kumulatif Total Kas Masuk' : 'Iuran Lunas Periode', '', '', fPeriode === 'ALL' ? Number(ringkasan.total_masuk || 0) : nomLunas],
+          ['RINGKASAN KAS', fPeriode === 'ALL' ? 'Kumulatif Total Kas Keluar' : 'Kas Keluar Periode', '', '', fPeriode === 'ALL' ? Number(ringkasan.total_keluar || 0) : nomKeluarPeriode],
+          ['RINGKASAN KAS', 'Saldo Akhir Kas (Kumulatif)', '', '', Number(ringkasan.saldo_akhir || 0)],
+          ['STATUS IURAN', `Lunas (${tagihanLunas.length} tagihan)`, '', '', nomLunas],
+          ['STATUS IURAN', `Menunggu Verifikasi (${tagihanVerif.length} tagihan)`, '', '', nomVerif],
+          ['STATUS IURAN', `Belum Lunas (${tagihanBelum.length} tagihan)`, '', '', nomBelum],
+          ...keluarByPeriode.map(k => ['KAS KELUAR', k.tanggal, k.kategori, k.keterangan, Number(k.nominal || 0)])
+        ];
+
+        const katLines = sortedKat.length
+          ? sortedKat.map(([kat, info]) => `  - ${kat}: ${formatRupiah(info.nominal)}`).join('\n')
+          : '  - Tidak ada pengeluaran';
+
+        const waText = [
+          `*LAPORAN KEUANGAN ${orgName.toUpperCase()}*`,
+          `Periode: ${labelPeriode}`,
+          `Update: ${tglCetak}`,
+          '',
+          fPeriode === 'ALL'
+            ? `*Ringkasan Kas Kumulatif:*\n- Total Kas Masuk: ${formatRupiah(ringkasan.total_masuk)}\n- Total Kas Keluar: ${formatRupiah(ringkasan.total_keluar)}\n- *Saldo Akhir: ${formatRupiah(ringkasan.saldo_akhir)}*`
+            : `*Ringkasan Periode ${labelPeriode}:*\n- Iuran Lunas: ${formatRupiah(nomLunas)} (${tagihanLunas.length} tagihan)\n- Kas Keluar: ${formatRupiah(nomKeluarPeriode)} (${keluarByPeriode.length} transaksi)\n- Selisih Periode: ${formatRupiah(selisihPeriode)}\n- *Saldo Akhir Kas (Kumulatif): ${formatRupiah(ringkasan.saldo_akhir)}*`,
+          '',
+          `*Status Tagihan Iuran (${labelPeriode}):*`,
+          `- Lunas: ${tagihanLunas.length} (${formatRupiah(nomLunas)} | ${pctLunas.toFixed(1)}%)`,
+          `- Menunggu Verifikasi: ${tagihanVerif.length} (${formatRupiah(nomVerif)})`,
+          `- Belum Lunas: ${tagihanBelum.length} (${formatRupiah(nomBelum)})`,
+          '',
+          `*Rincian Kategori Kas Keluar:*`,
+          katLines
+        ].join('\n');
+
+        appState.laporanExport = {
+          filename: `Laporan_Ringkasan_Kas_DWP_${safeFilePeriod}.csv`,
+          headers: ['Bagian', 'Tanggal / Uraian', 'Kategori', 'Keterangan', 'Nominal (Rp)'],
+          rows: csvRows,
+          waText
+        };
+
+      } else if (jenis === 'iuran') {
+        heading = 'Rekap Iuran & Tunggakan';
+        kopTitle = 'LAPORAN REKAPITULASI IURAN & TUNGGAKAN ANGGOTA';
+        const labelUnit = fUnit === 'ALL' ? 'Semua Unit' : fUnit;
+        const labelStat = fStatus === 'ALL' ? 'Semua Status' : fStatus;
+        metaText = `Periode: ${labelPeriode} • Unit: ${labelUnit} • Status: ${labelStat} • Dicetak: ${tglCetak}`;
+
+        const rows = tagihanByPeriode
+          .filter(t => fUnit === 'ALL' || t.unit_kerja === fUnit)
+          .filter(t => fStatus === 'ALL' || t.status_bayar === fStatus)
+          .sort((a, b) => {
+            const pCmp = normPeriode(b.periode).localeCompare(normPeriode(a.periode));
+            if (pCmp !== 0) return pCmp;
+            return String(a.nama_anggota || '').localeCompare(String(b.nama_anggota || ''), 'id');
+          });
+
+        const totalNom = rows.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const rLunas = rows.filter(t => t.status_bayar === 'Lunas');
+        const rVerif = rows.filter(t => t.status_bayar === 'Menunggu Verifikasi');
+        const rBelum = rows.filter(t => t.status_bayar === 'Belum Lunas');
+        const nomLunas = rLunas.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomVerif = rVerif.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const nomBelum = rBelum.reduce((s, t) => s + Number(t.nominal || 0), 0);
+        const pct = totalNom > 0 ? (nomLunas / totalNom) * 100 : 0;
+
+        htmlOut += `
+          <div class="laporan-kpi-grid">
+            <div class="laporan-kpi-card blue">
+              <div class="laporan-kpi-label">Total Tagihan</div>
+              <div class="laporan-kpi-val">${formatRupiah(totalNom)}</div>
+              <div class="laporan-kpi-sub">${rows.length} lembar tagihan</div>
+            </div>
+            <div class="laporan-kpi-card green">
+              <div class="laporan-kpi-label">Sudah Lunas</div>
+              <div class="laporan-kpi-val">${formatRupiah(nomLunas)}</div>
+              <div class="laporan-kpi-sub">${rLunas.length} tagihan (${pct.toFixed(1)}%)</div>
+            </div>
+            <div class="laporan-kpi-card amber">
+              <div class="laporan-kpi-label">Menunggu Verifikasi</div>
+              <div class="laporan-kpi-val">${formatRupiah(nomVerif)}</div>
+              <div class="laporan-kpi-sub">${rVerif.length} tagihan</div>
+            </div>
+            <div class="laporan-kpi-card red">
+              <div class="laporan-kpi-label">Belum Lunas (Tunggakan)</div>
+              <div class="laporan-kpi-val">${formatRupiah(nomBelum)}</div>
+              <div class="laporan-kpi-sub">${rBelum.length} tagihan</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="mobile-card-table laporan-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Periode</th>
+                  <th>Nama Anggota</th>
+                  <th>Unit Kerja</th>
+                  <th style="text-align:right;">Nominal</th>
+                  <th>Status</th>
+                  <th class="no-print">Bukti</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0
+                  ? '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Tidak ada data tagihan sesuai filter.</td></tr>'
+                  : rows.map((t, idx) => {
+                      const badgeCls = t.status_bayar === 'Lunas'
+                        ? 'badge-lunas'
+                        : (t.status_bayar === 'Menunggu Verifikasi' ? 'badge-verif' : 'badge-belum');
+                      return `
+                        <tr>
+                          <td data-label="No">${idx + 1}</td>
+                          <td data-label="Periode" style="white-space:nowrap;">${escapeHtml(formatPeriodeIndo(t.periode))}</td>
+                          <td data-label="Anggota"><strong>${escapeHtml(t.nama_anggota)}</strong></td>
+                          <td data-label="Unit Kerja">${escapeHtml(t.unit_kerja)}</td>
+                          <td data-label="Nominal" style="text-align:right; white-space:nowrap; font-weight:600;">${formatRupiah(t.nominal)}</td>
+                          <td data-label="Status"><span class="badge ${badgeCls}">${escapeHtml(t.status_bayar)}</span></td>
+                          <td data-label="Bukti" class="no-print">${t.bukti_link ? `<a href="${escapeHtml(t.bukti_link)}" target="_blank" rel="noopener">Lihat</a>` : '-'}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" style="text-align:right;">TOTAL (${rows.length} TAGIHAN)</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totalNom)}</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        const csvRows = rows.map((t, idx) => [
+          idx + 1,
+          t.id_tagihan || '',
+          normPeriode(t.periode) || t.periode || '',
+          t.nama_anggota || '',
+          t.unit_kerja || '',
+          Number(t.nominal || 0),
+          t.status_bayar || '',
+          t.bukti_link || ''
+        ]);
+        csvRows.push(['', '', '', 'TOTAL', '', totalNom, `${rows.length} tagihan`, '']);
+
+        const daftarBelumSingkat = rBelum.slice(0, 15).map(t => `- ${t.nama_anggota} (${t.unit_kerja}): ${formatRupiah(t.nominal)}`).join('\n');
+        const waText = [
+          `*REKAP IURAN & TUNGGAKAN ${orgName.toUpperCase()}*`,
+          `Periode: ${labelPeriode} | Unit: ${labelUnit} | Status: ${labelStat}`,
+          `Update: ${tglCetak}`,
+          '',
+          `- Total Tagihan: ${formatRupiah(totalNom)} (${rows.length} tagihan)`,
+          `- Lunas: ${formatRupiah(nomLunas)} (${rLunas.length} | ${pct.toFixed(1)}%)`,
+          `- Menunggu Verifikasi: ${formatRupiah(nomVerif)} (${rVerif.length})`,
+          `- Belum Lunas: ${formatRupiah(nomBelum)} (${rBelum.length})`,
+          rBelum.length > 0 ? `\n*Daftar Belum Lunas${rBelum.length > 15 ? ' (15 teratas)' : ''}:*\n${daftarBelumSingkat}` : ''
+        ].filter(Boolean).join('\n');
+
+        appState.laporanExport = {
+          filename: `Laporan_Iuran_DWP_${safeFilePeriod}.csv`,
+          headers: ['No', 'ID Tagihan', 'Periode', 'Nama Anggota', 'Unit Kerja', 'Nominal (Rp)', 'Status Bayar', 'Link Bukti'],
+          rows: csvRows,
+          waText
+        };
+
+      } else if (jenis === 'unit') {
+        heading = 'Rekap per Unit Kerja';
+        kopTitle = 'LAPORAN REKAPITULASI IURAN PER UNIT KERJA / SATKER';
+        const labelUnit = fUnit === 'ALL' ? 'Semua Unit Kerja' : fUnit;
+        metaText = `Periode: ${labelPeriode} • Filter: ${labelUnit} • Dicetak: ${tglCetak}`;
+
+        const allUnits = getDaftarUnitLaporan().filter(u => fUnit === 'ALL' || u === fUnit);
+        const unitRows = allUnits.map(unitName => {
+          const agtAktif = allAnggota.filter(a => a.unit_kerja === unitName && a.status === 'Aktif').length;
+          const tgs = tagihanByPeriode.filter(t => t.unit_kerja === unitName);
+          const target = tgs.reduce((s, t) => s + Number(t.nominal || 0), 0);
+          const lunasArr = tgs.filter(t => t.status_bayar === 'Lunas');
+          const verifArr = tgs.filter(t => t.status_bayar === 'Menunggu Verifikasi');
+          const belumArr = tgs.filter(t => t.status_bayar === 'Belum Lunas');
+          const lunasNom = lunasArr.reduce((s, t) => s + Number(t.nominal || 0), 0);
+          const verifNom = verifArr.reduce((s, t) => s + Number(t.nominal || 0), 0);
+          const belumNom = belumArr.reduce((s, t) => s + Number(t.nominal || 0), 0);
+          const pct = target > 0 ? (lunasNom / target) * 100 : 0;
+          return { unitName, agtAktif, jmlTagihan: tgs.length, target, lunasCount: lunasArr.length, lunasNom, verifNom, belumNom, pct };
+        });
+
+        const totAgt = unitRows.reduce((s, r) => s + r.agtAktif, 0);
+        const totTgs = unitRows.reduce((s, r) => s + r.jmlTagihan, 0);
+        const totTarget = unitRows.reduce((s, r) => s + r.target, 0);
+        const totLunas = unitRows.reduce((s, r) => s + r.lunasNom, 0);
+        const totVerif = unitRows.reduce((s, r) => s + r.verifNom, 0);
+        const totBelum = unitRows.reduce((s, r) => s + r.belumNom, 0);
+        const totPct = totTarget > 0 ? (totLunas / totTarget) * 100 : 0;
+
+        htmlOut += `
+          <div class="laporan-kpi-grid">
+            <div class="laporan-kpi-card blue">
+              <div class="laporan-kpi-label">Jumlah Unit Kerja</div>
+              <div class="laporan-kpi-val">${unitRows.length}</div>
+              <div class="laporan-kpi-sub">${totAgt} anggota aktif</div>
+            </div>
+            <div class="laporan-kpi-card">
+              <div class="laporan-kpi-label">Total Target Tagihan</div>
+              <div class="laporan-kpi-val">${formatRupiah(totTarget)}</div>
+              <div class="laporan-kpi-sub">${totTgs} tagihan (${escapeHtml(labelPeriode)})</div>
+            </div>
+            <div class="laporan-kpi-card green">
+              <div class="laporan-kpi-label">Total Lunas</div>
+              <div class="laporan-kpi-val">${formatRupiah(totLunas)}</div>
+              <div class="laporan-kpi-sub">Capaian ${totPct.toFixed(1)}%</div>
+            </div>
+            <div class="laporan-kpi-card red">
+              <div class="laporan-kpi-label">Sisa Belum Lunas</div>
+              <div class="laporan-kpi-val">${formatRupiah(totBelum)}</div>
+              <div class="laporan-kpi-sub">Menunggu verif: ${formatRupiah(totVerif)}</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="mobile-card-table laporan-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Unit Kerja / Satker</th>
+                  <th style="text-align:center;">Anggota Aktif</th>
+                  <th style="text-align:right;">Target Iuran</th>
+                  <th style="text-align:right;">Lunas</th>
+                  <th style="text-align:right;">Menunggu</th>
+                  <th style="text-align:right;">Belum Lunas</th>
+                  <th>Capaian</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${unitRows.length === 0
+                  ? '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Belum ada data unit kerja.</td></tr>'
+                  : unitRows.map((r, idx) => {
+                      const fillCls = r.pct >= 80 ? 'green' : (r.pct >= 40 ? 'amber' : 'red');
+                      return `
+                        <tr>
+                          <td data-label="No">${idx + 1}</td>
+                          <td data-label="Unit Kerja"><strong>${escapeHtml(r.unitName)}</strong></td>
+                          <td data-label="Anggota Aktif" style="text-align:center;">${r.agtAktif}</td>
+                          <td data-label="Target" style="text-align:right; white-space:nowrap;">${formatRupiah(r.target)}</td>
+                          <td data-label="Lunas" style="text-align:right; white-space:nowrap; color:var(--primary); font-weight:600;">${formatRupiah(r.lunasNom)}</td>
+                          <td data-label="Menunggu" style="text-align:right; white-space:nowrap; color:#92400e;">${formatRupiah(r.verifNom)}</td>
+                          <td data-label="Belum Lunas" style="text-align:right; white-space:nowrap; color:#991b1b;">${formatRupiah(r.belumNom)}</td>
+                          <td data-label="Capaian">
+                            <div class="mini-progress-wrap">
+                              <div style="font-size:11.5px; font-weight:700;">${r.pct.toFixed(1)}%</div>
+                              <div class="mini-progress-track"><div class="bar-fill ${fillCls}" style="width:${r.pct.toFixed(1)}%;"></div></div>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" style="text-align:right;">TOTAL KESELURUHAN</td>
+                  <td style="text-align:center;">${totAgt}</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totTarget)}</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totLunas)}</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totVerif)}</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totBelum)}</td>
+                  <td>${totPct.toFixed(1)}%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        const csvRows = unitRows.map((r, idx) => [
+          idx + 1, r.unitName, r.agtAktif, r.jmlTagihan, r.target, r.lunasNom, r.verifNom, r.belumNom, r.pct.toFixed(1) + '%'
+        ]);
+        csvRows.push(['', 'TOTAL', totAgt, totTgs, totTarget, totLunas, totVerif, totBelum, totPct.toFixed(1) + '%']);
+
+        const waLines = unitRows.map(r => `- ${r.unitName}: Lunas ${formatRupiah(r.lunasNom)} / ${formatRupiah(r.target)} (${r.pct.toFixed(0)}%)`).join('\n');
+        const waText = [
+          `*REKAP IURAN PER UNIT KERJA*`,
+          `${orgName}`,
+          `Periode: ${labelPeriode} | Update: ${tglCetak}`,
+          '',
+          waLines,
+          '',
+          `*TOTAL: Lunas ${formatRupiah(totLunas)} dari ${formatRupiah(totTarget)} (${totPct.toFixed(1)}%)*`,
+          `Tunggakan Belum Lunas: ${formatRupiah(totBelum)}`
+        ].join('\n');
+
+        appState.laporanExport = {
+          filename: `Laporan_Unit_Kerja_DWP_${safeFilePeriod}.csv`,
+          headers: ['No', 'Unit Kerja', 'Anggota Aktif', 'Jumlah Tagihan', 'Target Iuran (Rp)', 'Lunas (Rp)', 'Menunggu Verifikasi (Rp)', 'Belum Lunas (Rp)', 'Capaian (%)'],
+          rows: csvRows,
+          waText
+        };
+
+      } else if (jenis === 'keluar') {
+        heading = 'Laporan Rincian Kas Keluar';
+        kopTitle = 'LAPORAN RINCIAN PENGELUARAN KAS';
+        const labelKat = fKat === 'ALL' ? 'Semua Kategori' : fKat;
+        metaText = `Periode: ${labelPeriode} • Kategori: ${labelKat} • Dicetak: ${tglCetak}`;
+
+        const rows = keluarByPeriode.filter(k => fKat === 'ALL' || k.kategori === fKat);
+        const totalNom = rows.reduce((s, k) => s + Number(k.nominal || 0), 0);
+        const avgNom = rows.length > 0 ? Math.round(totalNom / rows.length) : 0;
+
+        const mapKat = {};
+        rows.forEach(k => {
+          const cat = k.kategori || 'Lainnya';
+          if (!mapKat[cat]) mapKat[cat] = { count: 0, nominal: 0 };
+          mapKat[cat].count += 1;
+          mapKat[cat].nominal += Number(k.nominal || 0);
+        });
+        const sortedKat = Object.entries(mapKat).sort((a, b) => b[1].nominal - a[1].nominal);
+        const topKat = sortedKat.length > 0 ? sortedKat[0] : null;
+
+        htmlOut += `
+          <div class="laporan-kpi-grid">
+            <div class="laporan-kpi-card red">
+              <div class="laporan-kpi-label">Total Pengeluaran</div>
+              <div class="laporan-kpi-val">${formatRupiah(totalNom)}</div>
+              <div class="laporan-kpi-sub">${escapeHtml(labelPeriode)}</div>
+            </div>
+            <div class="laporan-kpi-card blue">
+              <div class="laporan-kpi-label">Jumlah Transaksi</div>
+              <div class="laporan-kpi-val">${rows.length}</div>
+              <div class="laporan-kpi-sub">Pengeluaran tercatat</div>
+            </div>
+            <div class="laporan-kpi-card">
+              <div class="laporan-kpi-label">Rata-rata / Transaksi</div>
+              <div class="laporan-kpi-val">${formatRupiah(avgNom)}</div>
+              <div class="laporan-kpi-sub">Per bukti keluar</div>
+            </div>
+            <div class="laporan-kpi-card amber">
+              <div class="laporan-kpi-label">Kategori Terbesar</div>
+              <div class="laporan-kpi-val" style="font-size:14px;">${topKat ? escapeHtml(topKat[0]) : '-'}</div>
+              <div class="laporan-kpi-sub">${topKat ? formatRupiah(topKat[1].nominal) : 'Rp0'}</div>
+            </div>
+          </div>
+
+          <div class="laporan-section-title">Rekap per Kategori Pengeluaran</div>
+          <div style="margin-bottom: 14px;">${renderBarKategori(sortedKat, totalNom, 'red')}</div>
+
+          <div class="laporan-section-title">Daftar Transaksi Kas Keluar</div>
+          <div class="table-wrap">
+            <table class="mobile-card-table laporan-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Tanggal</th>
+                  <th>ID</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th style="text-align:right;">Nominal</th>
+                  <th class="no-print">Nota</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0
+                  ? '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Tidak ada data pengeluaran sesuai filter.</td></tr>'
+                  : rows.map((k, idx) => `
+                    <tr>
+                      <td data-label="No">${idx + 1}</td>
+                      <td data-label="Tanggal" style="white-space:nowrap;">${escapeHtml(k.tanggal)}</td>
+                      <td data-label="ID" style="white-space:nowrap; font-size:12px;">${escapeHtml(k.id || '-')}</td>
+                      <td data-label="Kategori"><strong>${escapeHtml(k.kategori)}</strong></td>
+                      <td data-label="Keterangan">${escapeHtml(k.keterangan)}</td>
+                      <td data-label="Nominal" style="text-align:right; white-space:nowrap; font-weight:600;">${formatRupiah(k.nominal)}</td>
+                      <td data-label="Nota" class="no-print">${k.nota ? `<a href="${escapeHtml(k.nota)}" target="_blank" rel="noopener">Lihat</a>` : '-'}</td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" style="text-align:right;">TOTAL PENGELUARAN (${rows.length} TRANSAKSI)</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(totalNom)}</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        const csvRows = rows.map((k, idx) => [
+          idx + 1, k.id || '', k.tanggal || '', k.kategori || '', k.keterangan || '', Number(k.nominal || 0), k.nota || ''
+        ]);
+        csvRows.push(['', '', '', '', 'TOTAL', totalNom, '']);
+
+        const waLines = sortedKat.map(([kat, info]) => `- ${kat}: ${formatRupiah(info.nominal)} (${info.count}x)`).join('\n');
+        const waText = [
+          `*LAPORAN KAS KELUAR ${orgName.toUpperCase()}*`,
+          `Periode: ${labelPeriode} | Kategori: ${labelKat}`,
+          `Update: ${tglCetak}`,
+          '',
+          `*Total Pengeluaran: ${formatRupiah(totalNom)}* (${rows.length} transaksi)`,
+          sortedKat.length ? `\n*Per Kategori:*\n${waLines}` : ''
+        ].filter(Boolean).join('\n');
+
+        appState.laporanExport = {
+          filename: `Laporan_Kas_Keluar_DWP_${safeFilePeriod}.csv`,
+          headers: ['No', 'ID Keluar', 'Tanggal', 'Kategori', 'Keterangan', 'Nominal (Rp)', 'Link Nota'],
+          rows: csvRows,
+          waText
+        };
+
+      } else if (jenis === 'anggota') {
+        heading = 'Laporan Data Anggota';
+        kopTitle = 'LAPORAN REKAPITULASI DATA ANGGOTA DWP';
+        const labelUnit = fUnit === 'ALL' ? 'Semua Unit' : fUnit;
+        const labelStat = fStatus === 'ALL' ? 'Semua Status' : fStatus;
+        const labelGol = fGol === 'ALL' ? 'Semua Golongan' : fGol;
+        metaText = `Status: ${labelStat} • Unit: ${labelUnit} • Golongan: ${labelGol} • Dicetak: ${tglCetak}`;
+
+        const rows = allAnggota
+          .filter(a => fStatus === 'ALL' || a.status === fStatus)
+          .filter(a => fUnit === 'ALL' || a.unit_kerja === fUnit)
+          .filter(a => fGol === 'ALL' || normGolonganKey(a.golongan) === fGol)
+          .sort((a, b) => String(a.unit_kerja || '').localeCompare(String(b.unit_kerja || ''), 'id') ||
+                           String(a.nama_anggota || '').localeCompare(String(b.nama_anggota || ''), 'id'));
+
+        const jmlAktif = rows.filter(a => a.status === 'Aktif').length;
+        const jmlNonAsn = rows.filter(a => normGolonganKey(a.golongan) === 'Non-ASN').length;
+        const jmlAsn = rows.length - jmlNonAsn;
+        const potensiIuran = rows.reduce((s, a) => s + Number(a.nominal_iuran || 0), 0);
+
+        const golMap = {};
+        rows.forEach(a => {
+          const g = normGolonganKey(a.golongan);
+          if (!golMap[g]) golMap[g] = { count: 0, nom: 0 };
+          golMap[g].count += 1;
+          golMap[g].nom += Number(a.nominal_iuran || 0);
+        });
+        const golOrder = ['Gol. I', 'Gol. II', 'Gol. III', 'Gol. IV', 'PPPK', 'Non-ASN', 'Lainnya'];
+        const golPills = golOrder.filter(g => golMap[g]).map(g =>
+          `<span class="gol-pill">${escapeHtml(g)}: <strong>${golMap[g].count}</strong> org (${formatRupiah(golMap[g].nom)}/bln)</span>`
+        ).join('');
+
+        htmlOut += `
+          <div class="laporan-kpi-grid">
+            <div class="laporan-kpi-card blue">
+              <div class="laporan-kpi-label">Jumlah Anggota</div>
+              <div class="laporan-kpi-val">${rows.length}</div>
+              <div class="laporan-kpi-sub">Aktif: ${jmlAktif} orang</div>
+            </div>
+            <div class="laporan-kpi-card green">
+              <div class="laporan-kpi-label">ASN / PPPK</div>
+              <div class="laporan-kpi-val">${jmlAsn}</div>
+              <div class="laporan-kpi-sub">Suami PNS/PPPK</div>
+            </div>
+            <div class="laporan-kpi-card amber">
+              <div class="laporan-kpi-label">Non-ASN</div>
+              <div class="laporan-kpi-val">${jmlNonAsn}</div>
+              <div class="laporan-kpi-sub">Tanpa NIP</div>
+            </div>
+            <div class="laporan-kpi-card green">
+              <div class="laporan-kpi-label">Potensi Iuran / Bulan</div>
+              <div class="laporan-kpi-val">${formatRupiah(potensiIuran)}</div>
+              <div class="laporan-kpi-sub">Total nominal terfilter</div>
+            </div>
+          </div>
+
+          ${golPills ? `<div class="gol-pill-list">${golPills}</div>` : ''}
+
+          <div class="table-wrap">
+            <table class="mobile-card-table laporan-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>ID</th>
+                  <th>Nama Anggota</th>
+                  <th>Nama Suami &amp; Gol.</th>
+                  <th>NIP / No. WA</th>
+                  <th>Unit Kerja</th>
+                  <th style="text-align:right;">Iuran/Bln</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0
+                  ? '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Tidak ada data anggota sesuai filter.</td></tr>'
+                  : rows.map((a, idx) => `
+                    <tr>
+                      <td data-label="No">${idx + 1}</td>
+                      <td data-label="ID" style="white-space:nowrap;">${escapeHtml(a.id_anggota)}</td>
+                      <td data-label="Nama"><strong>${escapeHtml(a.nama_anggota)}</strong></td>
+                      <td data-label="Suami & Gol.">
+                        <div>
+                          <div>${escapeHtml(a.nama_suami || '-')}</div>
+                          <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(formatLabelGolongan(a.golongan))}</div>
+                        </div>
+                      </td>
+                      <td data-label="NIP / WA" style="font-size:12px;">
+                        <div>
+                          <div>${a.nip_suami ? escapeHtml(a.nip_suami) : '-'}</div>
+                          <div style="color:var(--text-muted);">${escapeHtml(a.no_wa || '-')}</div>
+                        </div>
+                      </td>
+                      <td data-label="Unit Kerja">${escapeHtml(a.unit_kerja)}</td>
+                      <td data-label="Iuran" style="text-align:right; white-space:nowrap; font-weight:600;">${formatRupiah(a.nominal_iuran)}</td>
+                      <td data-label="Status"><span class="badge ${a.status === 'Aktif' ? 'badge-lunas' : 'badge-nonaktif'}">${escapeHtml(a.status)}</span></td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="6" style="text-align:right;">TOTAL POTENSI IURAN (${rows.length} ANGGOTA)</td>
+                  <td style="text-align:right; white-space:nowrap;">${formatRupiah(potensiIuran)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        const csvRows = rows.map((a, idx) => [
+          idx + 1,
+          a.id_anggota || '',
+          a.nama_anggota || '',
+          a.nama_suami || '',
+          formatLabelGolongan(a.golongan),
+          a.nip_suami ? `="${String(a.nip_suami).replace(/"/g, '""')}"` : '',
+          a.no_wa ? `="${String(a.no_wa).replace(/"/g, '""')}"` : '',
+          a.unit_kerja || '',
+          Number(a.nominal_iuran || 0),
+          a.status || ''
+        ]);
+        csvRows.push(['', '', 'TOTAL', '', '', '', '', `${rows.length} anggota`, potensiIuran, '']);
+
+        const waGolLines = golOrder.filter(g => golMap[g]).map(g => `- ${g}: ${golMap[g].count} orang (${formatRupiah(golMap[g].nom)}/bln)`).join('\n');
+        const waText = [
+          `*REKAP DATA ANGGOTA ${orgName.toUpperCase()}*`,
+          `Filter: ${labelStat} | ${labelUnit} | ${labelGol}`,
+          `Update: ${tglCetak}`,
+          '',
+          `- Total: ${rows.length} anggota (Aktif: ${jmlAktif})`,
+          `- ASN/PPPK: ${jmlAsn} | Non-ASN: ${jmlNonAsn}`,
+          `- *Potensi Iuran/Bulan: ${formatRupiah(potensiIuran)}*`,
+          waGolLines ? `\n*Rincian Golongan:*\n${waGolLines}` : ''
+        ].filter(Boolean).join('\n');
+
+        appState.laporanExport = {
+          filename: `Laporan_Anggota_DWP_${new Date().toISOString().split('T')[0]}.csv`,
+          headers: ['No', 'ID Anggota', 'Nama Anggota', 'Nama Suami', 'Status/Golongan', 'NIP Suami', 'No. WhatsApp', 'Unit Kerja', 'Nominal Iuran (Rp)', 'Status'],
+          rows: csvRows,
+          waText
+        };
+      }
+
+      document.getElementById('lapViewHeading').textContent = heading;
+      document.getElementById('lapViewMeta').textContent = jenis === 'anggota' ? `Status: ${fStatus === 'ALL' ? 'Semua Status' : fStatus}` : labelPeriode;
+      document.getElementById('lapKopTitle').textContent = kopTitle;
+      document.getElementById('lapKopMeta').textContent = metaText;
+      box.innerHTML = htmlOut;
+    }
+
+    function cetakLaporan() {
+      window.print();
+    }
+
+    function escapeCsvCell(val) {
+      if (typeof val === 'number' && isFinite(val)) return String(val);
+      let s = String(val === null || val === undefined ? '' : val);
+      // Pertahankan formula literal ="..." khusus agar NIP 18 digit & no WA tidak rusak di Excel
+      if (/^=".*"$/.test(s)) {
+        return s;
+      }
+      // Cegah formula injection pada teks bebas
+      if (/^[=+\-@]/.test(s)) {
+        s = "'" + s;
+      }
+      if (/[",\n\r]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function eksporLaporanCsv() {
+      const exp = appState.laporanExport;
+      if (!exp || !exp.headers || !exp.headers.length) {
+        showToast('Data laporan belum tersedia untuk diekspor.');
+        return;
+      }
+      const lines = [
+        exp.headers.map(escapeCsvCell).join(','),
+        ...exp.rows.map(row => row.map(escapeCsvCell).join(','))
+      ];
+      // UTF-8 BOM agar Excel langsung membaca karakter & kolom dengan benar
+      const csvContent = '\uFEFF' + lines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = exp.filename || 'Laporan_DWP.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('File laporan berhasil diunduh: ' + (exp.filename || 'Laporan_DWP.csv'));
+    }
+
+    function salinRingkasanLaporanWa() {
+      const text = appState.laporanExport && appState.laporanExport.waText;
+      if (!text) {
+        showToast('Ringkasan laporan belum tersedia.');
+        return;
+      }
+      salinTeksKeClipboard(text, 'Ringkasan laporan siap ditempel di WhatsApp!');
+    }
+
+    function salinTeksKeClipboard(text, suksesMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(suksesMsg))
+          .catch(() => fallbackCopyText(text, suksesMsg));
+      } else {
+        fallbackCopyText(text, suksesMsg);
+      }
+    }
+
+    function fallbackCopyText(text, suksesMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(suksesMsg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual.');
       }
     }
 
